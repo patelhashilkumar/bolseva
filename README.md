@@ -116,7 +116,7 @@ npm run results    # repeat the typed-call scores
 
 ## Credits
 
-Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Limelight by Nicole Fally and Anek by Ek Type (OFL). The pictures on the page are made with [Blender](https://www.blender.org) by the script in [`scripts/scene/`](scripts/scene). Code: MIT.
+Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Limelight by Nicole Fally and Anek by Ek Type (OFL). The pictures on the page are made with [Blender](https://www.blender.org) by the script in [`scripts/scene/`](scripts/scene). Code: MIT. Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 

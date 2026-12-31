@@ -15,8 +15,9 @@
 [hidden] {
 	display: none !important;
 }
-html {
-	scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+	height: auto;
 }
 body {
 	margin: 0;
@@ -232,7 +233,15 @@ button.main:active,
 	margin-top: auto;
 }
 #talk li {
+	animation: breathe 0.7s cubic-bezier(0.19, 1, 0.22, 1);
 	max-width: 88%;
+}
+@keyframes breathe {
+	from {
+		opacity: 0;
+		filter: blur(10px);
+		transform: translateY(0.6rem);
+	}
 }
 #talk .me {
 	align-self: end;
@@ -310,14 +319,100 @@ button.main:active,
 
 /* below: enamel plates on the lacquer and the tiles */
 .promises {
+	height: 230svh;
+	background: var(--lacquer);
+}
+.stage {
+	position: sticky;
+	top: 0;
+	min-height: 100svh;
+	overflow: clip;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	background: var(--lacquer);
 }
-.promises div {
-	padding: clamp(3.5rem, 8vw, 8rem) var(--pad);
+.curtain {
+	display: none;
+	position: absolute;
+	inset: 0 50% 0 0;
+	z-index: 2;
+	background:
+		linear-gradient(#0000 80%, #0006),
+		repeating-linear-gradient(
+			90deg,
+			#3a0717 0,
+			#8d1a38 1.4rem,
+			#b32a4b 2.1rem,
+			#6d1029 3rem,
+			#3a0717 4.2rem
+		);
+	border-right: 0.5rem solid var(--brass);
+	pointer-events: none;
 }
-.promises div + div {
+.curtained .curtain {
+	display: block;
+}
+.curtain + .curtain {
+	inset: 0 0 0 50%;
+	border-right: 0;
+	border-left: 0.5rem solid var(--brass);
+}
+.stage > div {
+	display: grid;
+	align-content: center;
+	padding: clamp(3rem, 6vw, 6rem) var(--pad) clamp(3.5rem, 8vw, 8rem);
+}
+.seats,
+.promises .yes {
+	display: grid;
+	place-items: center;
+	height: clamp(14rem, 26vw, 25rem);
+	max-width: none;
+	margin: 0 0 2rem;
+}
+.seats i {
+	grid-area: 1 / 1;
+	width: 1.3rem;
+	height: 1.3rem;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 35%, #fff, #ffd28e 60%, #ffb765);
+	box-shadow: 0 0 1.4rem #ffb765b0;
+}
+.promises .yes {
+	color: var(--bulb);
+	font-size: clamp(6rem, 13vw, 13rem);
+	font-weight: 800;
+	line-height: 1;
+	text-shadow: 0 0 3rem #ffb76566;
+}
+.yes span {
+	grid-area: 1 / 1;
+	animation: say-yes 7.5s 2;
+	opacity: 0;
+}
+.yes span:nth-child(2) {
+	animation-delay: 2.5s;
+}
+.yes span:nth-child(3) {
+	animation-delay: 5s;
+}
+@keyframes say-yes {
+	0% {
+		opacity: 0;
+		transform: translateY(0.3em) scale(0.9);
+	}
+	6%,
+	30% {
+		opacity: 1;
+		transform: none;
+	}
+	36%,
+	100% {
+		opacity: 0;
+		transform: translateY(-0.3em) scale(1.04);
+	}
+}
+.stage > div + div {
 	background: #430a1b;
 }
 h2 {
@@ -335,15 +430,27 @@ h2 {
 		linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 100% 4.6rem,
 		linear-gradient(160deg, #0d4a39, #062219);
 }
+.know {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	gap: 2rem 5vw;
+}
+.know h2 {
+	position: sticky;
+	top: 4rem;
+	align-self: start;
+	font-size: clamp(3rem, 7vw, 7.5rem);
+}
 .know ul {
 	display: grid;
 	max-width: 58rem;
-	margin: 2.6rem 0 0 auto;
+	margin: 0;
 	list-style: none;
 }
 .know li {
 	padding: 1.6rem 0;
-	border-top: 1px solid #e2b25c66;
+	background: linear-gradient(var(--brass) 0 0) no-repeat 0 0 / calc(var(--drawn, 1) * 100%) 1px;
+	transition: background-size 1.4s cubic-bezier(0.19, 1, 0.22, 1);
 	font-size: 1.15rem;
 }
 .know b {
@@ -405,13 +512,31 @@ footer p {
 	font-size: 1.15rem;
 }
 @media (max-width: 52rem) {
-	.promises {
+	.stage,
+	.know {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.stage > div {
+		padding-block: 1.4rem;
+	}
+	.seats,
+	.promises .yes {
+		height: 9rem;
+		margin-bottom: 0.6rem;
+	}
+	.promises .yes {
+		font-size: 5rem;
+	}
+	.know h2 {
+		position: static;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
+	.yes span:nth-child(3) {
+		opacity: 1;
+	}
+	.promises {
+		height: auto;
 	}
 	* {
 		animation: none !important;

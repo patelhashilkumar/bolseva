@@ -56,3 +56,46 @@ test("the call stays in reach when a phone is turned", async ({ page }) => {
 		});
 	await expect.poll(isInside).toBe(true);
 });
+
+test("every heading can be read after scrolling to it, and nothing breaks on the way", async ({
+	page,
+}) => {
+	const errors: Array<string> = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	await page.goto("/");
+	const headings = page.locator("main h2:visible");
+	for (let i = 0; i < (await headings.count()); i += 1) {
+		const heading = headings.nth(i);
+		await heading.evaluate((box) => box.scrollIntoView({ block: "center", behavior: "instant" }));
+		const faintest = () =>
+			heading.evaluate((box) => {
+				let least = 1;
+				for (const part of [box, ...box.querySelectorAll("*")]) {
+					const { opacity, scale, transform } = getComputedStyle(part);
+					least = Math.min(least, Number(opacity));
+					// A word that stands below its clipped box cannot be read either.
+					const [inner, outer] = [
+						part.getBoundingClientRect(),
+						part.parentElement?.getBoundingClientRect(),
+					];
+					if (part.closest(".word") && outer && inner.top > outer.bottom - 4) least = 0;
+					if (scale === "0" || /^matrix\(0, 0, 0, 0/.test(transform)) least = 0;
+				}
+				return least;
+			});
+		await expect.poll(faintest, { timeout: 6000 }).toBeGreaterThan(0.95);
+	}
+	expect(errors).toEqual([]);
+});
+
+test("the link to the promises lands on open curtains", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto("/");
+	await page.getByRole("link", { name: "Promises" }).click();
+	const covered = () =>
+		page
+			.locator(".curtain")
+			.first()
+			.evaluate((curtain) => curtain.getBoundingClientRect().right);
+	await expect.poll(covered, { timeout: 8000 }).toBeLessThan(5);
+});

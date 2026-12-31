@@ -4,6 +4,7 @@ import "@fontsource-variable/anek-gujarati/wdth.css";
 import "@fontsource-variable/anek-devanagari/wdth.css";
 import "./style.css";
 import { listen } from "./mic.ts";
+import { startMotion } from "./motion.ts";
 import { Player } from "./player.ts";
 import { openRoom } from "./room.ts";
 
@@ -223,6 +224,7 @@ $("type").addEventListener("submit", (event) => {
 	void turn("text", text);
 });
 show("idle");
+startMotion();
 void openRoom($<HTMLCanvasElement>("room"), () =>
 	Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
 ).catch((error: unknown) => console.warn("No picture here", error)); // the call works without it
