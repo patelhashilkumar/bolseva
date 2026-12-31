@@ -4,6 +4,7 @@
  * Computer voices are clean and clear, so real callers will be understood less well.
  * node eval/hearing.ts [site]      needs eval/audio from voice/callers.py; uses about 60 Neurons
  */
+import { setTimeout } from "node:timers/promises";
 import { readFileSync, writeFileSync } from "node:fs";
 import { begin, decide } from "../src/decide.ts";
 import type { Lang } from "../src/salon.ts";
@@ -13,14 +14,14 @@ import { NOW, openStore } from "./store.ts";
 const site = process.argv[2] ?? "https://bolseva.your-people.workers.dev";
 const calls = JSON.parse(readFileSync("eval/spoken_calls.json", "utf8")) as Record<
 	string,
-	string[][]
+	Array<Array<string>>
 >;
 type Reply = {
 	callId?: string;
 	heard?: string;
 	listenMs?: number;
 	booking: string | null;
-	actions: object[];
+	actions: Array<object>;
 	message?: string;
 };
 
@@ -30,7 +31,7 @@ const post = async (path: string, body: string | ArrayBuffer): Promise<Reply> =>
 			await fetch(`${site}${path}`, { method: "POST", body })
 		).json()) as Reply & { error?: string };
 		if (reply.error !== "too_many") return reply;
-		await new Promise((done) => setTimeout(done, 10_000)); // the visitor limit applies to this test too
+		await setTimeout(10_000); // the visitor limit applies to this test too
 	}
 };
 
@@ -42,7 +43,7 @@ const words = (text: string) =>
 		.split(/\s+/)
 		.filter(Boolean);
 
-function wrongWords(said: string[], heard: string[]): number {
+function wrongWords(said: Array<string>, heard: Array<string>): number {
 	let row = Array.from({ length: heard.length + 1 }, (_, i) => i);
 	for (const [i, word] of said.entries()) {
 		const next = [i + 1];
@@ -73,24 +74,24 @@ function sound(name: string): ArrayBuffer {
 }
 
 /** The bookings a call leaves behind. */
-function outcome(lang: Lang, lines: string[]): string {
+function outcome(lang: Lang, lines: Array<string>): string {
 	const { bookings, database } = openStore();
 	const state = begin("caller", lang);
 	for (const line of lines) decide(state, line, bookings, NOW);
 	return JSON.stringify(database.prepare("SELECT slot, service FROM bookings").all());
 }
 
-const median = (list: number[]) =>
+const median = (list: Array<number>) =>
 	list.toSorted((a, b) => a - b)[Math.floor(list.length / 2)] ?? null;
 const results: Record<string, object> = {};
 const only = process.argv[3];
-for (const [lang, list] of Object.entries(calls) as Array<[Lang, string[][]]>) {
+for (const [lang, list] of Object.entries(calls) as Array<[Lang, Array<Array<string>>]>) {
 	if (only && lang !== only) continue;
 	const lines: Array<{ said: string; heard: string; ms: number; wrong: number; of: number }> = [];
 	let right = 0;
 	for (const [c, call] of list.entries()) {
 		const { callId } = await post("/api/call", JSON.stringify({ lang }));
-		const heard: string[] = [];
+		const heard: Array<string> = [];
 		for (const [i, said] of call.entries()) {
 			const started = performance.now();
 			const reply = await post(`/api/call/${callId}/audio`, sound(`${lang}-${c}-${i}`));
