@@ -1,0 +1,116 @@
+{
+	"what": "Typed calls written by Claude, not real callers",
+	"all": {
+		"calls": 30,
+		"right": 25,
+		"wrongBookings": 1
+	},
+	"byLanguage": {
+		"gu": {
+			"calls": 10,
+			"right": 8,
+			"wrongBookings": 1
+		},
+		"hi": {
+			"calls": 10,
+			"right": 9,
+			"wrongBookings": 0
+		},
+		"en": {
+			"calls": 10,
+			"right": 8,
+			"wrongBookings": 0
+		}
+	},
+	"failed": [
+		{
+			"lang": "en",
+			"lines": [
+				"good morning, could I come in for a facial this Friday",
+				"maybe quarter to five",
+				"sounds good"
+			],
+			"want": "facial 2027-01-01 17:00",
+			"got": null,
+			"isRight": false,
+			"isWrongBooking": false,
+			"did": [
+				"{\"type\":\"offer_slots\",\"date\":\"2027-01-01\",\"times\":[\"10:00\",\"10:30\",\"11:00\"]}",
+				"{\"type\":\"confirm\",\"service\":\"facial\",\"date\":\"2027-01-01\",\"time\":\"17:00\"}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"confirm\",\"service\":\"facial\",\"date\":\"2027-01-01\",\"time\":\"17:00\"}"
+			]
+		},
+		{
+			"lang": "en",
+			"lines": [
+				"I want to book",
+				"facial",
+				"in two days",
+				"10 am",
+				"yes"
+			],
+			"want": "facial 2027-01-02 10:00",
+			"got": null,
+			"isRight": false,
+			"isWrongBooking": false,
+			"did": [
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"service\"}",
+				"{\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"offer_slots\",\"date\":\"2027-01-10\",\"times\":[\"10:00\",\"14:30\",\"18:30\"]}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"offer_slots\",\"date\":\"2027-01-10\",\"times\":[\"10:00\",\"14:30\",\"18:30\"]}"
+			]
+		},
+		{
+			"lang": "hi",
+			"lines": [
+				"facial karna hai mangal ko",
+				"gyarah baje",
+				"haan theek hai"
+			],
+			"want": "facial 2027-01-05 11:00",
+			"got": null,
+			"isRight": false,
+			"isWrongBooking": false,
+			"did": [
+				"{\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"date\"}"
+			]
+		},
+		{
+			"lang": "gu",
+			"lines": [
+				"haircut parmadivse sanje",
+				"chhellu",
+				"ha"
+			],
+			"want": "haircut 2027-01-02 18:00",
+			"got": null,
+			"isRight": false,
+			"isWrongBooking": false,
+			"did": [
+				"{\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"date\"}"
+			]
+		},
+		{
+			"lang": "gu",
+			"lines": [
+				"રવિવારે નહીં મંગળવારે ફેશિયલ",
+				"સવારે 11",
+				"હા"
+			],
+			"want": "facial 2027-01-05 11:00",
+			"got": "facial 2027-01-03 11:00",
+			"isRight": false,
+			"isWrongBooking": true,
+			"did": [
+				"{\"type\":\"offer_slots\",\"date\":\"2027-01-03\",\"times\":[\"10:00\",\"14:30\",\"18:30\"]}",
+				"{\"type\":\"confirm\",\"service\":\"facial\",\"date\":\"2027-01-03\",\"time\":\"11:00\"}",
+				"{\"type\":\"tell\",\"what\":\"booked\"}"
+			]
+		}
+	]
+}

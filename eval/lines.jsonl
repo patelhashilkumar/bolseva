@@ -1,0 +1,30 @@
+{"line": "I'd love a facial on Sunday at 11 am", "want": {"service": "facial", "date": "2027-01-03", "time": "11:00"}}
+{"line": "could you squeeze me in tomorrow morning", "want": {"date": "2027-01-01"}}
+{"line": "colour my roots on the 9th", "want": {"service": "colour", "date": "2027-01-09"}}
+{"line": "let's do 4 o'clock", "want": {"time": "16:00"}}
+{"line": "is there anything on Wednesday at half past eleven", "want": {"date": "2027-01-06", "time": "11:30"}}
+{"line": "I just want to know your prices", "want": {}}
+{"line": "haircut for my son, day after tomorrow, 5:30 pm", "want": {"service": "haircut", "date": "2027-01-02", "time": "17:30"}}
+{"line": "not Friday, Saturday is better", "want": {"date": "2027-01-02"}}
+{"line": "मुझे रविवार को सुबह ग्यारह बजे फेशियल चाहिए", "want": {"service": "facial", "date": "2027-01-03", "time": "11:00"}}
+{"line": "कल का टाइम मिल जाएगा क्या", "want": {"date": "2027-01-01"}}
+{"line": "बालों में कलर करवाना है", "want": {"service": "colour"}}
+{"line": "साढ़े पाँच बजे ठीक रहेगा", "want": {"time": "17:30"}}
+{"line": "बुधवार दोपहर ढाई बजे", "want": {"date": "2027-01-06", "time": "14:30"}}
+{"line": "आपका पता क्या है", "want": {}}
+{"line": "parso 1 baje bal katwane hain", "want": {"service": "haircut", "date": "2027-01-02", "time": "13:00"}}
+{"line": "9 tarikh ko hair colour", "want": {"service": "colour", "date": "2027-01-09"}}
+{"line": "મારે રવિવારે સવારે અગિયાર વાગ્યે ફેશિયલ કરાવવું છે", "want": {"service": "facial", "date": "2027-01-03", "time": "11:00"}}
+{"line": "કાલે જગ્યા મળશે?", "want": {"date": "2027-01-01"}}
+{"line": "વાળમાં કલર કરાવવો છે", "want": {"service": "colour"}}
+{"line": "સાડા પાંચ વાગ્યે ફાવશે", "want": {"time": "17:30"}}
+{"line": "બુધવારે બપોરે અઢી વાગ્યે", "want": {"date": "2027-01-06", "time": "14:30"}}
+{"line": "તમારું સરનામું શું છે", "want": {}}
+{"line": "parmdivase 1 vage vaal kapavva chhe", "want": {"service": "haircut", "date": "2027-01-02", "time": "13:00"}}
+{"line": "9 tarikhe hair colour", "want": {"service": "colour", "date": "2027-01-09"}}
+{"line": "kale evening ma haircut", "want": {"service": "haircut", "date": "2027-01-01"}}
+{"line": "Tuesday ko at 3 facial kar do", "want": {"service": "facial", "date": "2027-01-05", "time": "15:00"}}
+{"line": "મને શુક્રવારે haircut માટે 12:30 આપો", "want": {"service": "haircut", "date": "2027-01-01", "time": "12:30"}}
+{"line": "quarter past two on Thursday", "want": {"date": "2027-01-07", "time": "14:30"}}
+{"line": "आज शाम छह बजे", "want": {"date": "2026-12-31", "time": "18:00"}}
+{"line": "આજે સાંજે છ વાગ્યે", "want": {"date": "2026-12-31", "time": "18:00"}}

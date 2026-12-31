@@ -1,0 +1,44 @@
+import { expect, test } from "@playwright/test";
+
+test("a typed call ends in a booking, on a small phone", async ({ page }) => {
+	await page.goto("/");
+	await page.getByText("English", { exact: true }).click();
+	await page.getByRole("button", { name: "Type instead" }).click();
+	const line = page.getByLabel("Type to the assistant");
+	const captions = page.getByRole("list", { name: "Captions" });
+	await expect(captions).toContainText("an AI assistant");
+	const say = async (text: string, reply: string | RegExp) => {
+		await line.fill(text);
+		await line.press("Enter");
+		await expect(captions.getByRole("listitem").last()).toContainText(reply, { timeout: 15_000 });
+	};
+	await say("<b>haircut</b>", "Which day");
+	expect(await captions.locator("b").count()).toBe(0);
+	await say("day after tomorrow", /free|closed/);
+	if (await captions.getByText("closed on Mondays").count()) await say("Tuesday", "free");
+	await say("the first one", "Shall I book it?");
+	await say("yes", "Your booking is done");
+	await expect(page.getByRole("region", { name: "Your booking" })).toContainText("Booking number");
+	await say("cancel", "Shall I cancel");
+	await say("yes", "cancelled");
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+	);
+	expect(overflow).toBe(0);
+});
+
+test("the sample call plays with captions when speech is used up", async ({ page }) => {
+	await page.route("**/api/call", (route) =>
+		route.fulfill({
+			status: 429,
+			json: { error: "limit", message: "The demo has had all its calls for today." },
+		}),
+	);
+	await page.goto("/");
+	await page.getByRole("button", { name: "Type instead" }).click();
+	await expect(page.getByRole("status")).toContainText("You can still hear the sample call");
+	await page.getByRole("button", { name: "Hear a sample call" }).click();
+	await expect(page.getByRole("list", { name: "Captions" })).toContainText("મારે વાળ કપાવવા છે", {
+		timeout: 30_000,
+	});
+});

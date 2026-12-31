@@ -1,0 +1,30 @@
+{"lang":"en","lines":["good morning, could I come in for a facial this Friday","maybe quarter to five","sounds good"],"want":"facial 2027-01-01 17:00"}
+{"lang":"en","lines":["need a haircut asap","today","five","yes"],"want":"haircut 2026-12-31 17:00"}
+{"lang":"en","lines":["colour appointment, 15th of January, 1 pm","yes thanks"],"want":"colour 2027-01-15 13:00"}
+{"lang":"en","lines":["haircut on Thursday evening","6:30","ok"],"want":"haircut 2027-01-07 18:30"}
+{"lang":"en","lines":["facial on Saturday 11 am","yes","move it to Sunday same time","yes"],"want":"facial 2027-01-03 11:00"}
+{"lang":"en","lines":["can you do a manicure","then a haircut","tomorrow afternoon","the first one","yes"],"want":"haircut 2027-01-01 13:30"}
+{"lang":"en","lines":["haircut tomorrow at 7 pm","6 then","yes"],"want":"haircut 2027-01-01 18:00"}
+{"lang":"en","lines":["a haircut for me on the 2nd","twelve thirty","no no, two thirty","yes"],"want":"haircut 2027-01-02 14:30"}
+{"lang":"en","lines":["I want to book","facial","in two days","10 am","yes"],"want":"facial 2027-01-02 10:00"}
+{"lang":"en","lines":["haircut Wednesday 3 pm","hmm let me think","fine"],"want":"haircut 2027-01-06 15:00"}
+{"lang":"hi","lines":["फेशियल के लिए टाइम मिलेगा क्या","शुक्रवार","पौने चार","हाँ"],"want":"facial 2027-01-01 16:00"}
+{"lang":"hi","lines":["मेरे बाल बहुत बड़े हो गए हैं","कल","दोपहर को","पहला वाला","हाँ"],"want":"haircut 2027-01-01 13:30"}
+{"lang":"hi","lines":["facial karna hai mangal ko","gyarah baje","haan theek hai"],"want":"facial 2027-01-05 11:00"}
+{"lang":"hi","lines":["कल सात बजे हेयरकट","तो छह बजे","चलेगा"],"want":"haircut 2027-01-01 18:00"}
+{"lang":"hi","lines":["12 तारीख को बाल रंगवाने हैं","साढ़े तीन","हाँ"],"want":"colour 2027-01-12 15:30"}
+{"lang":"hi","lines":["haircut parso shaam ko","aakhri wala","haan"],"want":"haircut 2027-01-02 18:00"}
+{"lang":"hi","lines":["हेयरकट कल पाँच बजे","हाँ","नहीं आ पाऊँगा, कैंसिल कर दीजिए","हाँ"],"want":null}
+{"lang":"hi","lines":["kal nahi parso haircut","1 baje","haan"],"want":"haircut 2027-01-02 13:00"}
+{"lang":"hi","lines":["फेशियल और हेयरकट दोनों","सिर्फ हेयरकट","रविवार ग्यारह बजे","जी"],"want":"haircut 2027-01-03 11:00"}
+{"lang":"hi","lines":["mujhe apni maa ke liye facial book karna hai","budhvar","do baje","ji haan"],"want":"facial 2027-01-06 14:00"}
+{"lang":"gu","lines":["ફેશિયલ માટે ટાઈમ મળશે?","શુક્રવારે","પોણા ચાર","હા"],"want":"facial 2027-01-01 16:00"}
+{"lang":"gu","lines":["mare vaal kapavva chhe","kaale bapore","pahelu","ha"],"want":"haircut 2027-01-01 13:30"}
+{"lang":"gu","lines":["મારા મમ્મી માટે ફેશિયલ","બુધવારે","બે વાગ્યે","હા"],"want":"facial 2027-01-06 14:00"}
+{"lang":"gu","lines":["કાલે સાત વાગ્યે હેરકટ","તો છ વાગ્યે","ચાલશે"],"want":"haircut 2027-01-01 18:00"}
+{"lang":"gu","lines":["12 તારીખે વાળ રંગાવવા છે","સાડા ત્રણ","હા"],"want":"colour 2027-01-12 15:30"}
+{"lang":"gu","lines":["haircut parmadivse sanje","chhellu","ha"],"want":"haircut 2027-01-02 18:00"}
+{"lang":"gu","lines":["હેરકટ કાલે પાંચ વાગ્યે","હા","હું નહીં આવી શકું, કેન્સલ કરો","હા"],"want":null}
+{"lang":"gu","lines":["કાલે નહીં પરમ દિવસે હેરકટ","એક વાગ્યે","હા"],"want":"haircut 2027-01-02 13:00"}
+{"lang":"gu","lines":["ravivare facial karavvu che","agiyar vage","haa barobar"],"want":"facial 2027-01-03 11:00"}
+{"lang":"gu","lines":["રવિવારે નહીં મંગળવારે ફેશિયલ","સવારે 11","હા"],"want":"facial 2027-01-05 11:00"}

@@ -1,0 +1,934 @@
+{
+	"en": {
+		"hello": {
+			"text": "Hello, this is BolSeva, an AI assistant for a demo salon. Your voice is not saved."
+		},
+		"ask_service": {
+			"text": "Would you like a haircut, colour or a facial?"
+		},
+		"ask_date": {
+			"text": "Which day would you like?"
+		},
+		"ask_time": {
+			"text": "What time would you like?"
+		},
+		"free_times": {
+			"text": "these times are free:"
+		},
+		"shall_i_book": {
+			"text": "Shall I book it?"
+		},
+		"booked": {
+			"text": "Your booking is done. Thank you!"
+		},
+		"moved": {
+			"text": "Your booking has been moved. Thank you!"
+		},
+		"taken": {
+			"text": "Sorry, that time is not free."
+		},
+		"closed": {
+			"text": "We are closed on Mondays."
+		},
+		"past": {
+			"text": "That day has already passed."
+		},
+		"too_far": {
+			"text": "We take bookings for the next 30 days only."
+		},
+		"full": {
+			"text": "That day is full."
+		},
+		"ask_cancel": {
+			"text": "Shall I cancel your booking?"
+		},
+		"cancelled": {
+			"text": "Your booking is cancelled."
+		},
+		"kept": {
+			"text": "Okay, nothing has changed."
+		},
+		"nothing_to_cancel": {
+			"text": "You do not have a booking in this call."
+		},
+		"sorry": {
+			"text": "Sorry, I did not understand."
+		},
+		"human": {
+			"text": "A person should take this call. This is a demo, so nobody is on the line."
+		},
+		"haircut": {
+			"text": "A haircut,"
+		},
+		"colour": {
+			"text": "Hair colour,"
+		},
+		"facial": {
+			"text": "A facial,"
+		},
+		"weekday_0": {
+			"text": "on Sunday"
+		},
+		"weekday_1": {
+			"text": "on Monday"
+		},
+		"weekday_2": {
+			"text": "on Tuesday"
+		},
+		"weekday_3": {
+			"text": "on Wednesday"
+		},
+		"weekday_4": {
+			"text": "on Thursday"
+		},
+		"weekday_5": {
+			"text": "on Friday"
+		},
+		"weekday_6": {
+			"text": "on Saturday"
+		},
+		"month_1": {
+			"text": "January,"
+		},
+		"month_2": {
+			"text": "February,"
+		},
+		"month_3": {
+			"text": "March,"
+		},
+		"month_4": {
+			"text": "April,"
+		},
+		"month_5": {
+			"text": "May,"
+		},
+		"month_6": {
+			"text": "June,"
+		},
+		"month_7": {
+			"text": "July,"
+		},
+		"month_8": {
+			"text": "August,"
+		},
+		"month_9": {
+			"text": "September,"
+		},
+		"month_10": {
+			"text": "October,"
+		},
+		"month_11": {
+			"text": "November,"
+		},
+		"month_12": {
+			"text": "December,"
+		},
+		"day_1": {
+			"text": "the 1st of"
+		},
+		"day_2": {
+			"text": "the 2nd of"
+		},
+		"day_3": {
+			"text": "the 3rd of"
+		},
+		"day_4": {
+			"text": "the 4th of"
+		},
+		"day_5": {
+			"text": "the 5th of"
+		},
+		"day_6": {
+			"text": "the 6th of"
+		},
+		"day_7": {
+			"text": "the 7th of"
+		},
+		"day_8": {
+			"text": "the 8th of"
+		},
+		"day_9": {
+			"text": "the 9th of"
+		},
+		"day_10": {
+			"text": "the 10th of"
+		},
+		"day_11": {
+			"text": "the 11th of"
+		},
+		"day_12": {
+			"text": "the 12th of"
+		},
+		"day_13": {
+			"text": "the 13th of"
+		},
+		"day_14": {
+			"text": "the 14th of"
+		},
+		"day_15": {
+			"text": "the 15th of"
+		},
+		"day_16": {
+			"text": "the 16th of"
+		},
+		"day_17": {
+			"text": "the 17th of"
+		},
+		"day_18": {
+			"text": "the 18th of"
+		},
+		"day_19": {
+			"text": "the 19th of"
+		},
+		"day_20": {
+			"text": "the 20th of"
+		},
+		"day_21": {
+			"text": "the 21st of"
+		},
+		"day_22": {
+			"text": "the 22nd of"
+		},
+		"day_23": {
+			"text": "the 23rd of"
+		},
+		"day_24": {
+			"text": "the 24th of"
+		},
+		"day_25": {
+			"text": "the 25th of"
+		},
+		"day_26": {
+			"text": "the 26th of"
+		},
+		"day_27": {
+			"text": "the 27th of"
+		},
+		"day_28": {
+			"text": "the 28th of"
+		},
+		"day_29": {
+			"text": "the 29th of"
+		},
+		"day_30": {
+			"text": "the 30th of"
+		},
+		"day_31": {
+			"text": "the 31st of"
+		},
+		"time_10_00": {
+			"text": "at 10:00 am,",
+			"say": "at 10 in the morning,"
+		},
+		"time_10_30": {
+			"text": "at 10:30 am,",
+			"say": "at 10 thirty in the morning,"
+		},
+		"time_11_00": {
+			"text": "at 11:00 am,",
+			"say": "at 11 in the morning,"
+		},
+		"time_11_30": {
+			"text": "at 11:30 am,",
+			"say": "at 11 thirty in the morning,"
+		},
+		"time_12_00": {
+			"text": "at 12:00 pm,",
+			"say": "at 12 in the afternoon,"
+		},
+		"time_12_30": {
+			"text": "at 12:30 pm,",
+			"say": "at 12 thirty in the afternoon,"
+		},
+		"time_13_00": {
+			"text": "at 1:00 pm,",
+			"say": "at 1 in the afternoon,"
+		},
+		"time_13_30": {
+			"text": "at 1:30 pm,",
+			"say": "at 1 thirty in the afternoon,"
+		},
+		"time_14_00": {
+			"text": "at 2:00 pm,",
+			"say": "at 2 in the afternoon,"
+		},
+		"time_14_30": {
+			"text": "at 2:30 pm,",
+			"say": "at 2 thirty in the afternoon,"
+		},
+		"time_15_00": {
+			"text": "at 3:00 pm,",
+			"say": "at 3 in the afternoon,"
+		},
+		"time_15_30": {
+			"text": "at 3:30 pm,",
+			"say": "at 3 thirty in the afternoon,"
+		},
+		"time_16_00": {
+			"text": "at 4:00 pm,",
+			"say": "at 4 in the evening,"
+		},
+		"time_16_30": {
+			"text": "at 4:30 pm,",
+			"say": "at 4 thirty in the evening,"
+		},
+		"time_17_00": {
+			"text": "at 5:00 pm,",
+			"say": "at 5 in the evening,"
+		},
+		"time_17_30": {
+			"text": "at 5:30 pm,",
+			"say": "at 5 thirty in the evening,"
+		},
+		"time_18_00": {
+			"text": "at 6:00 pm,",
+			"say": "at 6 in the evening,"
+		},
+		"time_18_30": {
+			"text": "at 6:30 pm,",
+			"say": "at 6 thirty in the evening,"
+		}
+	},
+	"hi": {
+		"hello": {
+			"text": "नमस्ते, मैं बोलसेवा हूँ, एक डेमो सैलून की एआई सहायक। आपकी आवाज़ सेव नहीं की जाती।"
+		},
+		"ask_service": {
+			"text": "आपको हेयरकट, कलर या फेशियल, क्या करवाना है?"
+		},
+		"ask_date": {
+			"text": "आप किस दिन आना चाहेंगे?"
+		},
+		"ask_time": {
+			"text": "आप किस समय आना चाहेंगे?"
+		},
+		"free_times": {
+			"text": "ये समय खाली हैं:"
+		},
+		"shall_i_book": {
+			"text": "क्या मैं बुक कर दूँ?"
+		},
+		"booked": {
+			"text": "आपकी बुकिंग हो गई है। धन्यवाद!"
+		},
+		"moved": {
+			"text": "आपकी बुकिंग बदल दी गई है। धन्यवाद!"
+		},
+		"taken": {
+			"text": "माफ़ कीजिए, वह समय खाली नहीं है।"
+		},
+		"closed": {
+			"text": "सोमवार को सैलून बंद रहता है।"
+		},
+		"past": {
+			"text": "वह दिन बीत चुका है।"
+		},
+		"too_far": {
+			"text": "हम सिर्फ़ अगले तीस दिन की बुकिंग लेते हैं।"
+		},
+		"full": {
+			"text": "उस दिन कोई समय खाली नहीं है।"
+		},
+		"ask_cancel": {
+			"text": "क्या मैं आपकी बुकिंग रद्द कर दूँ?"
+		},
+		"cancelled": {
+			"text": "आपकी बुकिंग रद्द हो गई है।"
+		},
+		"kept": {
+			"text": "ठीक है, कुछ नहीं बदला गया।"
+		},
+		"nothing_to_cancel": {
+			"text": "इस कॉल में आपकी कोई बुकिंग नहीं है।"
+		},
+		"sorry": {
+			"text": "माफ़ कीजिए, मैं समझ नहीं पाई।"
+		},
+		"human": {
+			"text": "यह कॉल किसी व्यक्ति को लेनी चाहिए। यह डेमो है, इसलिए अभी लाइन पर कोई नहीं है।"
+		},
+		"haircut": {
+			"text": "हेयरकट,"
+		},
+		"colour": {
+			"text": "हेयर कलर,"
+		},
+		"facial": {
+			"text": "फेशियल,"
+		},
+		"weekday_0": {
+			"text": "रविवार"
+		},
+		"weekday_1": {
+			"text": "सोमवार"
+		},
+		"weekday_2": {
+			"text": "मंगलवार"
+		},
+		"weekday_3": {
+			"text": "बुधवार"
+		},
+		"weekday_4": {
+			"text": "गुरुवार"
+		},
+		"weekday_5": {
+			"text": "शुक्रवार"
+		},
+		"weekday_6": {
+			"text": "शनिवार"
+		},
+		"month_1": {
+			"text": "जनवरी,"
+		},
+		"month_2": {
+			"text": "फ़रवरी,"
+		},
+		"month_3": {
+			"text": "मार्च,"
+		},
+		"month_4": {
+			"text": "अप्रैल,"
+		},
+		"month_5": {
+			"text": "मई,"
+		},
+		"month_6": {
+			"text": "जून,"
+		},
+		"month_7": {
+			"text": "जुलाई,"
+		},
+		"month_8": {
+			"text": "अगस्त,"
+		},
+		"month_9": {
+			"text": "सितंबर,"
+		},
+		"month_10": {
+			"text": "अक्टूबर,"
+		},
+		"month_11": {
+			"text": "नवंबर,"
+		},
+		"month_12": {
+			"text": "दिसंबर,"
+		},
+		"day_1": {
+			"text": "1",
+			"say": "एक"
+		},
+		"day_2": {
+			"text": "2",
+			"say": "दो"
+		},
+		"day_3": {
+			"text": "3",
+			"say": "तीन"
+		},
+		"day_4": {
+			"text": "4",
+			"say": "चार"
+		},
+		"day_5": {
+			"text": "5",
+			"say": "पाँच"
+		},
+		"day_6": {
+			"text": "6",
+			"say": "छह"
+		},
+		"day_7": {
+			"text": "7",
+			"say": "सात"
+		},
+		"day_8": {
+			"text": "8",
+			"say": "आठ"
+		},
+		"day_9": {
+			"text": "9",
+			"say": "नौ"
+		},
+		"day_10": {
+			"text": "10",
+			"say": "दस"
+		},
+		"day_11": {
+			"text": "11",
+			"say": "ग्यारह"
+		},
+		"day_12": {
+			"text": "12",
+			"say": "बारह"
+		},
+		"day_13": {
+			"text": "13",
+			"say": "तेरह"
+		},
+		"day_14": {
+			"text": "14",
+			"say": "चौदह"
+		},
+		"day_15": {
+			"text": "15",
+			"say": "पंद्रह"
+		},
+		"day_16": {
+			"text": "16",
+			"say": "सोलह"
+		},
+		"day_17": {
+			"text": "17",
+			"say": "सत्रह"
+		},
+		"day_18": {
+			"text": "18",
+			"say": "अठारह"
+		},
+		"day_19": {
+			"text": "19",
+			"say": "उन्नीस"
+		},
+		"day_20": {
+			"text": "20",
+			"say": "बीस"
+		},
+		"day_21": {
+			"text": "21",
+			"say": "इक्कीस"
+		},
+		"day_22": {
+			"text": "22",
+			"say": "बाईस"
+		},
+		"day_23": {
+			"text": "23",
+			"say": "तेईस"
+		},
+		"day_24": {
+			"text": "24",
+			"say": "चौबीस"
+		},
+		"day_25": {
+			"text": "25",
+			"say": "पच्चीस"
+		},
+		"day_26": {
+			"text": "26",
+			"say": "छब्बीस"
+		},
+		"day_27": {
+			"text": "27",
+			"say": "सत्ताईस"
+		},
+		"day_28": {
+			"text": "28",
+			"say": "अट्ठाईस"
+		},
+		"day_29": {
+			"text": "29",
+			"say": "उनतीस"
+		},
+		"day_30": {
+			"text": "30",
+			"say": "तीस"
+		},
+		"day_31": {
+			"text": "31",
+			"say": "इकतीस"
+		},
+		"time_10_00": {
+			"text": "सुबह 10:00 बजे,",
+			"say": "सुबह दस बजे,"
+		},
+		"time_10_30": {
+			"text": "सुबह 10:30 बजे,",
+			"say": "सुबह साढ़े दस बजे,"
+		},
+		"time_11_00": {
+			"text": "सुबह 11:00 बजे,",
+			"say": "सुबह ग्यारह बजे,"
+		},
+		"time_11_30": {
+			"text": "सुबह 11:30 बजे,",
+			"say": "सुबह साढ़े ग्यारह बजे,"
+		},
+		"time_12_00": {
+			"text": "दोपहर 12:00 बजे,",
+			"say": "दोपहर बारह बजे,"
+		},
+		"time_12_30": {
+			"text": "दोपहर 12:30 बजे,",
+			"say": "दोपहर साढ़े बारह बजे,"
+		},
+		"time_13_00": {
+			"text": "दोपहर 1:00 बजे,",
+			"say": "दोपहर एक बजे,"
+		},
+		"time_13_30": {
+			"text": "दोपहर 1:30 बजे,",
+			"say": "दोपहर डेढ़ बजे,"
+		},
+		"time_14_00": {
+			"text": "दोपहर 2:00 बजे,",
+			"say": "दोपहर दो बजे,"
+		},
+		"time_14_30": {
+			"text": "दोपहर 2:30 बजे,",
+			"say": "दोपहर ढाई बजे,"
+		},
+		"time_15_00": {
+			"text": "दोपहर 3:00 बजे,",
+			"say": "दोपहर तीन बजे,"
+		},
+		"time_15_30": {
+			"text": "दोपहर 3:30 बजे,",
+			"say": "दोपहर साढ़े तीन बजे,"
+		},
+		"time_16_00": {
+			"text": "शाम 4:00 बजे,",
+			"say": "शाम चार बजे,"
+		},
+		"time_16_30": {
+			"text": "शाम 4:30 बजे,",
+			"say": "शाम साढ़े चार बजे,"
+		},
+		"time_17_00": {
+			"text": "शाम 5:00 बजे,",
+			"say": "शाम पाँच बजे,"
+		},
+		"time_17_30": {
+			"text": "शाम 5:30 बजे,",
+			"say": "शाम साढ़े पाँच बजे,"
+		},
+		"time_18_00": {
+			"text": "शाम 6:00 बजे,",
+			"say": "शाम छह बजे,"
+		},
+		"time_18_30": {
+			"text": "शाम 6:30 बजे,",
+			"say": "शाम साढ़े छह बजे,"
+		}
+	},
+	"gu": {
+		"hello": {
+			"text": "નમસ્તે, હું બોલસેવા છું, એક ડેમો સલૂનની એઆઈ સહાયક. તમારો અવાજ સાચવવામાં આવતો નથી."
+		},
+		"ask_service": {
+			"text": "તમારે હેરકટ, કલર કે ફેશિયલ, શું કરાવવું છે?"
+		},
+		"ask_date": {
+			"text": "તમે કયા દિવસે આવશો?"
+		},
+		"ask_time": {
+			"text": "તમે કેટલા વાગ્યે આવશો?"
+		},
+		"free_times": {
+			"text": "આ સમય ખાલી છે:"
+		},
+		"shall_i_book": {
+			"text": "શું હું બુક કરી દઉં?"
+		},
+		"booked": {
+			"text": "તમારું બુકિંગ થઈ ગયું છે. આભાર!"
+		},
+		"moved": {
+			"text": "તમારું બુકિંગ બદલી દીધું છે. આભાર!"
+		},
+		"taken": {
+			"text": "માફ કરશો, તે સમય ખાલી નથી."
+		},
+		"closed": {
+			"text": "સોમવારે સલૂન બંધ રહે છે."
+		},
+		"past": {
+			"text": "તે દિવસ વીતી ગયો છે."
+		},
+		"too_far": {
+			"text": "અમે ફક્ત આવતા ત્રીસ દિવસનું બુકિંગ લઈએ છીએ."
+		},
+		"full": {
+			"text": "તે દિવસે કોઈ સમય ખાલી નથી."
+		},
+		"ask_cancel": {
+			"text": "શું હું તમારું બુકિંગ રદ કરી દઉં?"
+		},
+		"cancelled": {
+			"text": "તમારું બુકિંગ રદ થઈ ગયું છે."
+		},
+		"kept": {
+			"text": "ઠીક છે, કંઈ બદલાયું નથી."
+		},
+		"nothing_to_cancel": {
+			"text": "આ કૉલમાં તમારું કોઈ બુકિંગ નથી."
+		},
+		"sorry": {
+			"text": "માફ કરશો, મને સમજાયું નહીં."
+		},
+		"human": {
+			"text": "આ કૉલ કોઈ વ્યક્તિએ લેવો જોઈએ. આ ડેમો છે, એટલે હમણાં લાઇન પર કોઈ નથી."
+		},
+		"haircut": {
+			"text": "હેરકટ,"
+		},
+		"colour": {
+			"text": "હેર કલર,"
+		},
+		"facial": {
+			"text": "ફેશિયલ,"
+		},
+		"weekday_0": {
+			"text": "રવિવાર"
+		},
+		"weekday_1": {
+			"text": "સોમવાર"
+		},
+		"weekday_2": {
+			"text": "મંગળવાર"
+		},
+		"weekday_3": {
+			"text": "બુધવાર"
+		},
+		"weekday_4": {
+			"text": "ગુરુવાર"
+		},
+		"weekday_5": {
+			"text": "શુક્રવાર"
+		},
+		"weekday_6": {
+			"text": "શનિવાર"
+		},
+		"month_1": {
+			"text": "જાન્યુઆરી,"
+		},
+		"month_2": {
+			"text": "ફેબ્રુઆરી,"
+		},
+		"month_3": {
+			"text": "માર્ચ,"
+		},
+		"month_4": {
+			"text": "એપ્રિલ,"
+		},
+		"month_5": {
+			"text": "મે,"
+		},
+		"month_6": {
+			"text": "જૂન,"
+		},
+		"month_7": {
+			"text": "જુલાઈ,"
+		},
+		"month_8": {
+			"text": "ઓગસ્ટ,"
+		},
+		"month_9": {
+			"text": "સપ્ટેમ્બર,"
+		},
+		"month_10": {
+			"text": "ઓક્ટોબર,"
+		},
+		"month_11": {
+			"text": "નવેમ્બર,"
+		},
+		"month_12": {
+			"text": "ડિસેમ્બર,"
+		},
+		"day_1": {
+			"text": "1",
+			"say": "એક"
+		},
+		"day_2": {
+			"text": "2",
+			"say": "બે"
+		},
+		"day_3": {
+			"text": "3",
+			"say": "ત્રણ"
+		},
+		"day_4": {
+			"text": "4",
+			"say": "ચાર"
+		},
+		"day_5": {
+			"text": "5",
+			"say": "પાંચ"
+		},
+		"day_6": {
+			"text": "6",
+			"say": "છ"
+		},
+		"day_7": {
+			"text": "7",
+			"say": "સાત"
+		},
+		"day_8": {
+			"text": "8",
+			"say": "આઠ"
+		},
+		"day_9": {
+			"text": "9",
+			"say": "નવ"
+		},
+		"day_10": {
+			"text": "10",
+			"say": "દસ"
+		},
+		"day_11": {
+			"text": "11",
+			"say": "અગિયાર"
+		},
+		"day_12": {
+			"text": "12",
+			"say": "બાર"
+		},
+		"day_13": {
+			"text": "13",
+			"say": "તેર"
+		},
+		"day_14": {
+			"text": "14",
+			"say": "ચૌદ"
+		},
+		"day_15": {
+			"text": "15",
+			"say": "પંદર"
+		},
+		"day_16": {
+			"text": "16",
+			"say": "સોળ"
+		},
+		"day_17": {
+			"text": "17",
+			"say": "સત્તર"
+		},
+		"day_18": {
+			"text": "18",
+			"say": "અઢાર"
+		},
+		"day_19": {
+			"text": "19",
+			"say": "ઓગણીસ"
+		},
+		"day_20": {
+			"text": "20",
+			"say": "વીસ"
+		},
+		"day_21": {
+			"text": "21",
+			"say": "એકવીસ"
+		},
+		"day_22": {
+			"text": "22",
+			"say": "બાવીસ"
+		},
+		"day_23": {
+			"text": "23",
+			"say": "ત્રેવીસ"
+		},
+		"day_24": {
+			"text": "24",
+			"say": "ચોવીસ"
+		},
+		"day_25": {
+			"text": "25",
+			"say": "પચ્ચીસ"
+		},
+		"day_26": {
+			"text": "26",
+			"say": "છવ્વીસ"
+		},
+		"day_27": {
+			"text": "27",
+			"say": "સત્તાવીસ"
+		},
+		"day_28": {
+			"text": "28",
+			"say": "અઠ્ઠાવીસ"
+		},
+		"day_29": {
+			"text": "29",
+			"say": "ઓગણત્રીસ"
+		},
+		"day_30": {
+			"text": "30",
+			"say": "ત્રીસ"
+		},
+		"day_31": {
+			"text": "31",
+			"say": "એકત્રીસ"
+		},
+		"time_10_00": {
+			"text": "સવારે 10:00 વાગ્યે,",
+			"say": "સવારે દસ વાગ્યે,"
+		},
+		"time_10_30": {
+			"text": "સવારે 10:30 વાગ્યે,",
+			"say": "સવારે સાડા દસ વાગ્યે,"
+		},
+		"time_11_00": {
+			"text": "સવારે 11:00 વાગ્યે,",
+			"say": "સવારે અગિયાર વાગ્યે,"
+		},
+		"time_11_30": {
+			"text": "સવારે 11:30 વાગ્યે,",
+			"say": "સવારે સાડા અગિયાર વાગ્યે,"
+		},
+		"time_12_00": {
+			"text": "બપોરે 12:00 વાગ્યે,",
+			"say": "બપોરે બાર વાગ્યે,"
+		},
+		"time_12_30": {
+			"text": "બપોરે 12:30 વાગ્યે,",
+			"say": "બપોરે સાડા બાર વાગ્યે,"
+		},
+		"time_13_00": {
+			"text": "બપોરે 1:00 વાગ્યે,",
+			"say": "બપોરે એક વાગ્યે,"
+		},
+		"time_13_30": {
+			"text": "બપોરે 1:30 વાગ્યે,",
+			"say": "બપોરે દોઢ વાગ્યે,"
+		},
+		"time_14_00": {
+			"text": "બપોરે 2:00 વાગ્યે,",
+			"say": "બપોરે બે વાગ્યે,"
+		},
+		"time_14_30": {
+			"text": "બપોરે 2:30 વાગ્યે,",
+			"say": "બપોરે અઢી વાગ્યે,"
+		},
+		"time_15_00": {
+			"text": "બપોરે 3:00 વાગ્યે,",
+			"say": "બપોરે ત્રણ વાગ્યે,"
+		},
+		"time_15_30": {
+			"text": "બપોરે 3:30 વાગ્યે,",
+			"say": "બપોરે સાડા ત્રણ વાગ્યે,"
+		},
+		"time_16_00": {
+			"text": "સાંજે 4:00 વાગ્યે,",
+			"say": "સાંજે ચાર વાગ્યે,"
+		},
+		"time_16_30": {
+			"text": "સાંજે 4:30 વાગ્યે,",
+			"say": "સાંજે સાડા ચાર વાગ્યે,"
+		},
+		"time_17_00": {
+			"text": "સાંજે 5:00 વાગ્યે,",
+			"say": "સાંજે પાંચ વાગ્યે,"
+		},
+		"time_17_30": {
+			"text": "સાંજે 5:30 વાગ્યે,",
+			"say": "સાંજે સાડા પાંચ વાગ્યે,"
+		},
+		"time_18_00": {
+			"text": "સાંજે 6:00 વાગ્યે,",
+			"say": "સાંજે છ વાગ્યે,"
+		},
+		"time_18_30": {
+			"text": "સાંજે 6:30 વાગ્યે,",
+			"say": "સાંજે સાડા છ વાગ્યે,"
+		}
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"what": "Typed calls written by Claude, not real callers",
+	"all": {
+		"calls": 60,
+		"right": 59,
+		"wrongBookings": 1
+	},
+	"byLanguage": {
+		"gu": {
+			"calls": 20,
+			"right": 20,
+			"wrongBookings": 0
+		},
+		"hi": {
+			"calls": 20,
+			"right": 20,
+			"wrongBookings": 0
+		},
+		"en": {
+			"calls": 20,
+			"right": 19,
+			"wrongBookings": 1
+		}
+	},
+	"failed": [
+		{
+			"lang": "en",
+			"lines": [
+				"What do you do there?",
+				"ok a facial",
+				"7th January",
+				"any time in the evening",
+				"the last one",
+				"yes"
+			],
+			"want": "facial 2027-01-07 18:30",
+			"got": "facial 2027-01-07 18:00",
+			"isRight": false,
+			"isWrongBooking": true,
+			"did": [
+				"{\"type\":\"tell\",\"what\":\"sorry\"} {\"type\":\"ask\",\"field\":\"service\"}",
+				"{\"type\":\"ask\",\"field\":\"date\"}",
+				"{\"type\":\"offer_slots\",\"date\":\"2027-01-07\",\"times\":[\"10:00\",\"14:30\",\"18:30\"]}",
+				"{\"type\":\"offer_slots\",\"date\":\"2027-01-07\",\"times\":[\"17:00\",\"17:30\",\"18:00\"]}",
+				"{\"type\":\"confirm\",\"service\":\"facial\",\"date\":\"2027-01-07\",\"time\":\"18:00\"}",
+				"{\"type\":\"tell\",\"what\":\"booked\"}"
+			]
+		}
+	]
+}

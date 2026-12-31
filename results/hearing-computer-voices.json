@@ -1,0 +1,294 @@
+{
+	"what": "Computer-voiced callers, not people. Whisper large v3 turbo on Workers AI.",
+	"note": "The browser waits 700 ms of quiet before sending, so add that to feel the real wait.",
+	"en": {
+		"calls": 4,
+		"callsRight": 1,
+		"wordErrorRate": 0.19,
+		"medianMsFromSendingToAnswer": 1161,
+		"lines": [
+			{
+				"said": "I want a haircut",
+				"heard": "I want a haircut.",
+				"ms": 1161,
+				"wrong": 0,
+				"of": 4
+			},
+			{
+				"said": "Tomorrow",
+				"heard": "Tomorrow.",
+				"ms": 1264,
+				"wrong": 0,
+				"of": 1
+			},
+			{
+				"said": "Five in the evening",
+				"heard": "Five in the evening.",
+				"ms": 779,
+				"wrong": 0,
+				"of": 4
+			},
+			{
+				"said": "Yes please",
+				"heard": "Yes, please.",
+				"ms": 944,
+				"wrong": 0,
+				"of": 2
+			},
+			{
+				"said": "I would like a facial on Saturday at eleven",
+				"heard": "I would like a facial on Saturday at 11.",
+				"ms": 741,
+				"wrong": 1,
+				"of": 9
+			},
+			{
+				"said": "Yes",
+				"heard": "E.S.",
+				"ms": 5450,
+				"wrong": 1,
+				"of": 1
+			},
+			{
+				"said": "Hair colour on Tuesday",
+				"heard": "Hair colour on Tuesday.",
+				"ms": 793,
+				"wrong": 0,
+				"of": 4
+			},
+			{
+				"said": "Half past two",
+				"heard": "Here, past two.",
+				"ms": 686,
+				"wrong": 1,
+				"of": 3
+			},
+			{
+				"said": "No, three o'clock",
+				"heard": "No, three to flop.",
+				"ms": 1322,
+				"wrong": 2,
+				"of": 3
+			},
+			{
+				"said": "Yes",
+				"heard": "E.S.",
+				"ms": 903,
+				"wrong": 1,
+				"of": 1
+			},
+			{
+				"said": "Haircut the day after tomorrow at noon",
+				"heard": "Hair for the day after tomorrow at noon.",
+				"ms": 1209,
+				"wrong": 2,
+				"of": 7
+			},
+			{
+				"said": "Yes, book it",
+				"heard": "Yes, book it.",
+				"ms": 2143,
+				"wrong": 0,
+				"of": 3
+			}
+		]
+	},
+	"hi": {
+		"calls": 4,
+		"callsRight": 3,
+		"wordErrorRate": 0.238,
+		"medianMsFromSendingToAnswer": 1199,
+		"lines": [
+			{
+				"said": "मुझे बाल कटवाने हैं",
+				"heard": "मुझे बाल कटवाने है।",
+				"ms": 928,
+				"wrong": 1,
+				"of": 4
+			},
+			{
+				"said": "कल",
+				"heard": "कलून",
+				"ms": 2228,
+				"wrong": 1,
+				"of": 1
+			},
+			{
+				"said": "शाम पाँच बजे",
+				"heard": "शाम पांच बजे",
+				"ms": 984,
+				"wrong": 1,
+				"of": 3
+			},
+			{
+				"said": "हाँ जी",
+				"heard": "हाँ जी।",
+				"ms": 3712,
+				"wrong": 0,
+				"of": 2
+			},
+			{
+				"said": "शनिवार को फेशियल करवाना है",
+				"heard": "शनिवार को फेशियल करवाना है।",
+				"ms": 1479,
+				"wrong": 0,
+				"of": 5
+			},
+			{
+				"said": "दोपहर दो बजे",
+				"heard": "दोपहर दो बजे",
+				"ms": 1199,
+				"wrong": 0,
+				"of": 3
+			},
+			{
+				"said": "हाँ जी",
+				"heard": "हाजी",
+				"ms": 693,
+				"wrong": 2,
+				"of": 2
+			},
+			{
+				"said": "मंगलवार को हेयर कलर",
+				"heard": "मंगलवार को हेयर कलर,",
+				"ms": 1953,
+				"wrong": 0,
+				"of": 4
+			},
+			{
+				"said": "साढ़े तीन बजे",
+				"heard": "साड़े तीन बजे",
+				"ms": 1160,
+				"wrong": 1,
+				"of": 3
+			},
+			{
+				"said": "नहीं, चार बजे",
+				"heard": "नहीं, चार बजे",
+				"ms": 1179,
+				"wrong": 0,
+				"of": 3
+			},
+			{
+				"said": "ठीक है",
+				"heard": "ठीक है?",
+				"ms": 1730,
+				"wrong": 0,
+				"of": 2
+			},
+			{
+				"said": "परसों सुबह ग्यारह बजे हेयरकट चाहिए",
+				"heard": "परसों सुबह 11 बजे हेयरकट चाहिए।",
+				"ms": 3086,
+				"wrong": 1,
+				"of": 6
+			},
+			{
+				"said": "हाँ, बुक कर दीजिए",
+				"heard": "हाँ, बुकर दीजिये।",
+				"ms": 723,
+				"wrong": 3,
+				"of": 4
+			}
+		]
+	},
+	"gu": {
+		"calls": 4,
+		"callsRight": 0,
+		"wordErrorRate": 0.8,
+		"medianMsFromSendingToAnswer": 3090,
+		"lines": [
+			{
+				"said": "મારે વાળ કપાવવા છે",
+				"heard": "મારે વાડ ક�ાવા છે.",
+				"ms": 3090,
+				"wrong": 2,
+				"of": 4
+			},
+			{
+				"said": "આવતી કાલે",
+				"heard": "આ�ટિક કલે.",
+				"ms": 3070,
+				"wrong": 2,
+				"of": 2
+			},
+			{
+				"said": "સાંજે પાંચ વાગ્યે",
+				"heard": "સાંજે પાંચ વાગે.",
+				"ms": 2821,
+				"wrong": 1,
+				"of": 3
+			},
+			{
+				"said": "હા જી",
+				"heard": "હેંગ.",
+				"ms": 4144,
+				"wrong": 2,
+				"of": 2
+			},
+			{
+				"said": "શનિવારે ફેશિયલ કરાવવું છે",
+				"heard": "શનિવારે ફેશિલ કરાવુછે",
+				"ms": 1095,
+				"wrong": 3,
+				"of": 4
+			},
+			{
+				"said": "બપોરે બે વાગ્યે",
+				"heard": "ક�રે બેવાગ�ે.",
+				"ms": 4254,
+				"wrong": 3,
+				"of": 3
+			},
+			{
+				"said": "હા જી",
+				"heard": "સળિહરકિંડાાચે ખાાાાાાાાા મૈ઺ણે મૈગે.",
+				"ms": 5878,
+				"wrong": 4,
+				"of": 2
+			},
+			{
+				"said": "મંગળવારે હેર કલર કરાવવો છે",
+				"heard": "મંબળવારે હેર કલર કરાવ ગોછે.",
+				"ms": 1547,
+				"wrong": 3,
+				"of": 5
+			},
+			{
+				"said": "સાડા ત્રણ વાગ્યે",
+				"heard": "સાડા તરામ વાદ યિલ.",
+				"ms": 3816,
+				"wrong": 3,
+				"of": 3
+			},
+			{
+				"said": "ના, ચાર વાગ્યે",
+				"heard": "ના, ચાર બાદ યજે.",
+				"ms": 5531,
+				"wrong": 2,
+				"of": 3
+			},
+			{
+				"said": "બરાબર છે",
+				"heard": "બરા برچے.",
+				"ms": 2169,
+				"wrong": 2,
+				"of": 2
+			},
+			{
+				"said": "પરમ દિવસે સવારે અગિયાર વાગ્યે હેરકટ જોઈએ છે",
+				"heard": "પરમ દીસે સવારે અગ્યાર વાગ્યએ હએરકટ જોયએ છે.",
+				"ms": 1537,
+				"wrong": 5,
+				"of": 8
+			},
+			{
+				"said": "હા, બુક કરી દો",
+				"heard": "આ બકરિડો.",
+				"ms": 3098,
+				"wrong": 4,
+				"of": 4
+			}
+		]
+	}
+}

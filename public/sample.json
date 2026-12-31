@@ -1,0 +1,251 @@
+{
+	"gu": [
+		{
+			"who": "them",
+			"text": "નમસ્તે, હું બોલસેવા છું, એક ડેમો સલૂનની એઆઈ સહાયક. તમારો અવાજ સાચવવામાં આવતો નથી.",
+			"urls": [
+				"/clips/gu/hello.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "તમારે હેરકટ, કલર કે ફેશિયલ, શું કરાવવું છે?",
+			"urls": [
+				"/clips/gu/ask_service.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "મારે વાળ કપાવવા છે",
+			"urls": [
+				"/clips/gu/caller_0.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "તમે કયા દિવસે આવશો?",
+			"urls": [
+				"/clips/gu/ask_date.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "આવતી કાલે",
+			"urls": [
+				"/clips/gu/caller_1.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "શુક્રવાર 1 જાન્યુઆરી, આ સમય ખાલી છે: સવારે 10:00 વાગ્યે, બપોરે 2:30 વાગ્યે, સાંજે 6:30 વાગ્યે.",
+			"urls": [
+				"/clips/gu/weekday_5.mp3",
+				"/clips/gu/day_1.mp3",
+				"/clips/gu/month_1.mp3",
+				"/clips/gu/free_times.mp3",
+				"/clips/gu/time_10_00.mp3",
+				"/clips/gu/time_14_30.mp3",
+				"/clips/gu/time_18_30.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "સાંજે પાંચ વાગ્યે",
+			"urls": [
+				"/clips/gu/caller_2.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "હેરકટ, શુક્રવાર 1 જાન્યુઆરી, સાંજે 5:00 વાગ્યે. શું હું બુક કરી દઉં?",
+			"urls": [
+				"/clips/gu/haircut.mp3",
+				"/clips/gu/weekday_5.mp3",
+				"/clips/gu/day_1.mp3",
+				"/clips/gu/month_1.mp3",
+				"/clips/gu/time_17_00.mp3",
+				"/clips/gu/shall_i_book.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "હા જી",
+			"urls": [
+				"/clips/gu/caller_3.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "તમારું બુકિંગ થઈ ગયું છે. આભાર!",
+			"urls": [
+				"/clips/gu/booked.mp3"
+			]
+		}
+	],
+	"hi": [
+		{
+			"who": "them",
+			"text": "नमस्ते, मैं बोलसेवा हूँ, एक डेमो सैलून की एआई सहायक। आपकी आवाज़ सेव नहीं की जाती।",
+			"urls": [
+				"/clips/hi/hello.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "आपको हेयरकट, कलर या फेशियल, क्या करवाना है?",
+			"urls": [
+				"/clips/hi/ask_service.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "मुझे बाल कटवाने हैं",
+			"urls": [
+				"/clips/hi/caller_0.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "आप किस दिन आना चाहेंगे?",
+			"urls": [
+				"/clips/hi/ask_date.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "कल",
+			"urls": [
+				"/clips/hi/caller_1.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "शुक्रवार 1 जनवरी, ये समय खाली हैं: सुबह 10:00 बजे, दोपहर 2:30 बजे, शाम 6:30 बजे.",
+			"urls": [
+				"/clips/hi/weekday_5.mp3",
+				"/clips/hi/day_1.mp3",
+				"/clips/hi/month_1.mp3",
+				"/clips/hi/free_times.mp3",
+				"/clips/hi/time_10_00.mp3",
+				"/clips/hi/time_14_30.mp3",
+				"/clips/hi/time_18_30.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "शाम पाँच बजे",
+			"urls": [
+				"/clips/hi/caller_2.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "हेयरकट, शुक्रवार 1 जनवरी, शाम 5:00 बजे. क्या मैं बुक कर दूँ?",
+			"urls": [
+				"/clips/hi/haircut.mp3",
+				"/clips/hi/weekday_5.mp3",
+				"/clips/hi/day_1.mp3",
+				"/clips/hi/month_1.mp3",
+				"/clips/hi/time_17_00.mp3",
+				"/clips/hi/shall_i_book.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "हाँ जी",
+			"urls": [
+				"/clips/hi/caller_3.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "आपकी बुकिंग हो गई है। धन्यवाद!",
+			"urls": [
+				"/clips/hi/booked.mp3"
+			]
+		}
+	],
+	"en": [
+		{
+			"who": "them",
+			"text": "Hello, this is BolSeva, an AI assistant for a demo salon. Your voice is not saved.",
+			"urls": [
+				"/clips/en/hello.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "Would you like a haircut, colour or a facial?",
+			"urls": [
+				"/clips/en/ask_service.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "I want a haircut",
+			"urls": [
+				"/clips/en/caller_0.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "Which day would you like?",
+			"urls": [
+				"/clips/en/ask_date.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "Tomorrow",
+			"urls": [
+				"/clips/en/caller_1.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "On Friday the 1st of January, these times are free: at 10:00 am, at 2:30 pm, at 6:30 pm.",
+			"urls": [
+				"/clips/en/weekday_5.mp3",
+				"/clips/en/day_1.mp3",
+				"/clips/en/month_1.mp3",
+				"/clips/en/free_times.mp3",
+				"/clips/en/time_10_00.mp3",
+				"/clips/en/time_14_30.mp3",
+				"/clips/en/time_18_30.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "Five in the evening",
+			"urls": [
+				"/clips/en/caller_2.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "A haircut, on Friday the 1st of January, at 5:00 pm. Shall I book it?",
+			"urls": [
+				"/clips/en/haircut.mp3",
+				"/clips/en/weekday_5.mp3",
+				"/clips/en/day_1.mp3",
+				"/clips/en/month_1.mp3",
+				"/clips/en/time_17_00.mp3",
+				"/clips/en/shall_i_book.mp3"
+			]
+		},
+		{
+			"who": "me",
+			"text": "Yes please",
+			"urls": [
+				"/clips/en/caller_3.mp3"
+			]
+		},
+		{
+			"who": "them",
+			"text": "Your booking is done. Thank you!",
+			"urls": [
+				"/clips/en/booked.mp3"
+			]
+		}
+	]
+}
