@@ -73,7 +73,7 @@ export class Salon extends DurableObject<Cloudflare.Env> {
 				message: "The demo has had all its calls for today. It opens again at 5:30 am India time.",
 			};
 		}
-		this.bookings.tidy(today(Date.now()));
+		this.bookings.tidy();
 		this.sql.exec("DELETE FROM calls WHERE started < ?", Date.now() - CALL_MS);
 		const state = begin(crypto.randomUUID(), lang);
 		this.sql.exec(

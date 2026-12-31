@@ -3,7 +3,7 @@
  * 1. One slot can be booked once, however many people ask at the same moment.
  * 2. Nothing is booked unless this caller heard this slot read back and then said yes.
  */
-import { readSlot, slotId, STAFF, TIMES } from "./salon.ts";
+import { readSlot, slotId, STAFF, TIMES, today } from "./salon.ts";
 
 const HOLD_MS = 2 * 60_000;
 
@@ -133,9 +133,12 @@ export class Bookings {
 		return true;
 	}
 
-	/** The demo salon starts each day's calendar partly full, and old rows are cleared. */
-	tidy(today: string): void {
-		this.sql.exec("DELETE FROM bookings WHERE slot < ?", today);
-		this.sql.exec("DELETE FROM usage WHERE day < ?", today);
+	/** Forgets days that have passed. Bookings follow India's date, and usage follows the UTC date it is counted by. */
+	tidy(): void {
+		this.sql.exec("DELETE FROM bookings WHERE slot < ?", today(this.now()));
+		this.sql.exec(
+			"DELETE FROM usage WHERE day < ?",
+			new Date(this.now()).toISOString().slice(0, 10),
+		);
 	}
 }

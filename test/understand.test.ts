@@ -134,4 +134,29 @@ describe("whole sentences", () => {
 		expect(hear("I want to talk to a person")).toMatchObject({ human: true });
 		expect(hear("ફરીથી બોલો")).toMatchObject({ repeat: true });
 	});
+
+	it.each([
+		"don't book it",
+		"that's not right",
+		"I'm not sure",
+		"not ok",
+		"બરાબર નથી",
+		"barabar nathi",
+		"अभी मत कर दो",
+		"mat karo",
+		"do not do it",
+		"is that the right day?",
+		"yes?",
+	])("never takes %s for a yes", (text) => {
+		expect(hear(text).yes).toBeUndefined();
+	});
+
+	it("knows may from May", () => {
+		expect(hear("May I get a haircut tomorrow at 5 pm?")).toMatchObject({
+			date: "2027-01-01",
+			time: "17:00",
+		});
+		expect(hear("5 May").date).toBe("2027-05-05");
+		expect(hear("may 5th").date).toBe("2027-05-05");
+	});
 });

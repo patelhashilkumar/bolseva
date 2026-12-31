@@ -125,3 +125,12 @@ it("stops at the daily limit, and starts again the next day", async () => {
 		expect(bookings.use("speech", 50, 100)).toBe(true);
 	});
 });
+
+it("keeps the day's usage when India is already in tomorrow", async () => {
+	await withBookings((bookings, clock) => {
+		clock.now = Date.parse("2026-12-31T20:00:00Z"); // 1:30 at night on 1 January in India
+		expect(bookings.use("speech", 100, 100)).toBe(true);
+		bookings.tidy();
+		expect(bookings.use("speech", 1, 100)).toBe(false);
+	});
+});

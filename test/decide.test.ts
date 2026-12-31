@@ -161,3 +161,22 @@ it("has a clip in all three languages for everything it can say", () => {
 		),
 	).toBe("A haircut, on Friday the 1st of January, at 11:00 am. Shall I book it?");
 });
+
+it("does not book or cancel after a refusal or a question", async () => {
+	for (const refusal of [
+		"don't book it",
+		"that's not right",
+		"barabar nathi",
+		"अभी मत कर दो",
+		"is that the right day?",
+	]) {
+		await call((talk, state) => {
+			talk("haircut tomorrow at 11", refusal);
+			expect(state.booking).toBeUndefined();
+		});
+	}
+	await call((talk, state) => {
+		talk("haircut tomorrow at 11", "yes", "cancel it", "no, don't do it");
+		expect(state.booking).toBeDefined();
+	});
+});

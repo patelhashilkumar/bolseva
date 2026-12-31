@@ -56,6 +56,8 @@ The bold line is the honest one. The others were scored on calls that the rules 
 2. **A hint made it hear things.** I gave Whisper a hint with common days and times. A caller who said only "tomorrow" was written down as "tomorrow, five o'clock". The hint now names only the services.
 3. **"Not Sunday, Tuesday"** in Gujarati was booked for Sunday in the first run of the new calls. That is fixed, but "in two days" and "sounds good" are still not understood.
 
+An independent review also found that "don't book it" and "બરાબર નથી" counted as a yes, because the word after the refusal was heard. Refusals and questions are now never a yes, and each of those sentences is a test.
+
 No native speaker has checked the Gujarati and Hindi clips yet.
 
 ## Run it

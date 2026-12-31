@@ -61,7 +61,7 @@ const MONTHS = [
 	"feb(?:ruary)?|फरवरी|फ़रवरी|ફેબ્રુઆરી(?:એ|માં|ની|ના)?",
 	"mar(?:ch)?|मार्च|માર્ચ",
 	"apr(?:il)?|अप्रैल|એપ્રિલ",
-	"may|मई|મે",
+	String.raw`(?<=\d(?:st|nd|rd|th)? (?:of )?)may|may(?= \d)|मई|મે`,
 	"june?|जून|જૂન",
 	"july?|जुलाई|જુલાઈ",
 	"aug(?:ust)?|अगस्त|ઓગસ્ટ",
@@ -119,7 +119,9 @@ const TWO_THIRTY = word("dhai|adhai|adhi|ढाई|अढ़ाई|અઢી");
 const YES = word(
 	"perfect|great|fine|go ahead|book it|do it|chalega|chalse|kar ?do|kari ?do|कर दो|कर दीजिए|चलेगा|કરી દો|ચાલશે|yes|yeah|yep|sure|ok(?:ay)?|correct|right|haa?n?|ha+|ji|theek hai|thik hai|barabar|bilkul|हाँ|हां|हा|हाजी|जी|ठीक है|बिल्कुल|सही|હા|હાં|હાજી|જી|બરાબર|ઠીક છે|ચોક્કસ",
 );
-const NO = word("no|nope|nahi+|nahin|nai|na|wrong|नहीं|नही|ना|गलत|ના|નહીં|નહિ|ખોટું");
+const NO = word(
+	"not|don['’]?t|dont|won['’]?t|can['’]?t|isn['’]?t|never|nathi|mat|मत|નથી|no|nope|nahi+|nahin|nai|na|wrong|नहीं|नही|ना|गलत|ના|નહીં|નહિ|ખોટું",
+);
 const CANCEL = /cancel|kensal|radd?\b|delete|रद्द|कैंसल|कैंसिल|કેન્સલ|રદ/u;
 const MOVE = /\bmove\b|change|resched|badal|shift|postpone|बदल|બદલ/u;
 const HUMAN =
@@ -272,7 +274,8 @@ export function understand(said: string, now: number, expected?: "time"): Heard 
 	}
 	if (NO.test(text)) {
 		heard.no = true;
-	} else if (YES.test(text)) {
+	} else if (YES.test(text) && !said.includes("?")) {
+		// A question is never an agreement: "is that the right day?"
 		heard.yes = true;
 	}
 	return heard;
