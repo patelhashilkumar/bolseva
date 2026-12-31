@@ -1,7 +1,8 @@
-import "@fontsource-variable/anek-latin";
-import "@fontsource-variable/anek-gujarati";
-import "@fontsource-variable/anek-devanagari";
+import "@fontsource-variable/anek-latin/wdth.css";
+import "@fontsource-variable/anek-gujarati/wdth.css";
+import "@fontsource-variable/anek-devanagari/wdth.css";
 import "./style.css";
+import { drawHair } from "./hair.ts";
 import { listen } from "./mic.ts";
 import { Player } from "./player.ts";
 
@@ -31,6 +32,8 @@ let isBusy = false;
 let readBack = "";
 /** Changes whenever a call starts or ends, so late answers from an old call are dropped. */
 let session = 0;
+/** The visitor's own voice, from 0 to about 1. It fades by itself. */
+let voice = 0;
 
 const language = () =>
 	document.querySelector<HTMLInputElement>("input[name=lang]:checked")?.value ?? "gu";
@@ -74,6 +77,9 @@ function end(message = "") {
 	isBusy = false;
 	note.textContent = message;
 	show("idle");
+	drawHair(document.querySelector<HTMLCanvasElement>("#hair"), () =>
+		Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
+	);
 }
 
 async function send(path: string, body: string | ArrayBuffer): Promise<Reply> {
@@ -155,8 +161,10 @@ async function begin(withMic: boolean) {
 		try {
 			const stop = await listen(audio, {
 				isPlaying: () => speaker.isPlaying,
-				onLevel: (level) =>
-					$("level").style.setProperty("--loud", String(Math.min(100, level * 600))),
+				onLevel: (level) => {
+					voice = Math.min(1, level * 6);
+					$("level").style.setProperty("--loud", String(Math.min(100, level * 600)));
+				},
 				onStart: () => {
 					clearTimeout(silence);
 					speaker.stop();
@@ -216,3 +224,6 @@ $("type").addEventListener("submit", (event) => {
 	void turn("text", text);
 });
 show("idle");
+drawHair(document.querySelector<HTMLCanvasElement>("#hair"), () =>
+	Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
+);

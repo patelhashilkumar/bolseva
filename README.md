@@ -1,10 +1,26 @@
+<div align="center">
+
+<a href="https://bolseva.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="Long strands of hair ripple with the voice of the assistant during a sample call"></a>
+
 # BolSeva
 
-A phone-style assistant that books a visit to a made-up salon, by talking or typing in Gujarati, Hindi or English.
+**A phone-style assistant that books a visit to a made-up salon, by talking or typing in Gujarati, Hindi or English.**
 
-**Live:** https://bolseva.your-people.workers.dev (no login, works on a phone)
+<a href="https://bolseva.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-e0115f?style=for-the-badge"></a>
 
-<img src="docs/screenshot.png" width="360" alt="A booking made in Gujarati">
+<a href="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml/badge.svg"></a>
+<img alt="languages: Gujarati, Hindi, English" src="https://img.shields.io/badge/languages-Gujarati%2C%20Hindi%2C%20English-e0115f">
+<img alt="speech: Whisper" src="https://img.shields.io/badge/speech-Whisper-e0115f">
+<img alt="tests: 105" src="https://img.shields.io/badge/tests-105-e0115f">
+<img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
+
+<a href="#two-promises">Two promises</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
+
+</div>
+
+| **1 booking** | **25 of 30** | **0 of 4** |
+| :---: | :---: | :---: |
+| when 50 people ask for the same slot at the same moment | new typed calls ended right | spoken Gujarati calls ended right, the weak spot |
 
 ## Two promises
 
@@ -15,9 +31,13 @@ Both are tests in [`test/bookings.test.ts`](test/bookings.test.ts), and neither 
 
 ## How it works
 
-```text
-microphone > speech found in the browser > Whisper writes it down > rules pick out service, date, time, yes or no
-   > booking code: find, hold, read back, book > ready-made voice clips > speaker
+```mermaid
+flowchart LR
+  A[Microphone] --> B[Speech found in the browser] --> C[Whisper writes it down]
+  T[Typing] --> D
+  C --> D[Rules pick out service, date, time, yes or no]
+  D --> E[Booking code: find, hold, read back, book]
+  E --> F[Ready-made voice clips]
 ```
 
 - **Rules understand the words, not a model.** They cost nothing, answer at once and cannot make up a date. "Kal" means both yesterday and tomorrow, so it is always tomorrow here, and the full date is read back.
@@ -82,12 +102,29 @@ npm run results    # repeat the typed-call scores
 
 `python voice/callers.py`, then `node eval/hearing.ts` repeats the hearing test on the live site. The other commands are in [AGENTS.md](AGENTS.md).
 
-## Changes from the plan
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| [`src/`](src) | The rules, the bookings and the speech limits |
+| [`web/`](web) | The page, the microphone and the player |
+| [`voice/`](voice) | How the clips were made |
+| [`eval/`](eval) | Typed and spoken test calls |
+| [`results/`](results) | Every number in this file |
+
+<details>
+<summary><b>Changes from the plan</b></summary>
 
 - Rules decide what to do, in place of a language model. See the comparison above.
 - No name is asked for, so the demo keeps no personal details.
 - Bhashini needs an application by a person, so it is not connected.
 
+</details>
+
 ## Credits
 
 Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Font: Anek by Ek Type (OFL). Code: MIT.
+
+---
+
+**More projects:** [FundFacts](https://github.com/patelhashilkumar/fundfacts) · [ModelGate](https://github.com/patelhashilkumar/modelgate) · [OrderTuner](https://github.com/patelhashilkumar/ordertuner) · [DemandOps](https://github.com/patelhashilkumar/demandops) · [InjectLab](https://github.com/patelhashilkumar/injectlab) · [SignBridge](https://github.com/patelhashilkumar/signbridge)

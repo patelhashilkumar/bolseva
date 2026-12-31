@@ -4,9 +4,21 @@ export class Player {
 	private readonly loaded = new Map<string, Promise<AudioBuffer>>();
 	private playing: Array<AudioBufferSourceNode> = [];
 	private turn = 0;
+	private readonly meter: AnalyserNode;
+	private readonly wave: Float32Array<ArrayBuffer>;
 
 	constructor(audio: AudioContext) {
 		this.audio = audio;
+		this.meter = new AnalyserNode(audio, { fftSize: 512 });
+		this.meter.connect(audio.destination);
+		this.wave = new Float32Array(this.meter.fftSize);
+	}
+
+	/** How loud the assistant is right now, from 0 to about 1. */
+	get loudness(): number {
+		if (!this.isPlaying) return 0;
+		this.meter.getFloatTimeDomainData(this.wave);
+		return Math.sqrt(this.wave.reduce((sum, one) => sum + one * one, 0) / this.wave.length) * 4;
 	}
 
 	get isPlaying(): boolean {
@@ -34,7 +46,7 @@ export class Player {
 		const { promise, resolve } = Promise.withResolvers<void>();
 		this.playing = clips.map((clip) => {
 			const source = new AudioBufferSourceNode(this.audio, { buffer: clip });
-			source.connect(this.audio.destination);
+			source.connect(this.meter);
 			source.start(at);
 			at += clip.duration + 0.05;
 			return source;

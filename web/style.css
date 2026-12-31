@@ -1,25 +1,11 @@
+/* Rani pink, dark hair and a little gold. The hair is the voice: it moves when someone speaks. */
 :root {
-	color-scheme: light dark;
-	--page: #fbf4ee;
-	--ink: #2a1420;
-	--soft: #75596a;
-	--card: #fffdfb;
-	--line: #e6d3cb;
-	--rani: #b3134f;
-	--on-rani: #fff;
-	--them: #f6e2dc;
-}
-@media (prefers-color-scheme: dark) {
-	:root {
-		--page: #1d1118;
-		--ink: #f6e9ec;
-		--soft: #c0a3b1;
-		--card: #281823;
-		--line: #463040;
-		--rani: #ff7ba6;
-		--on-rani: #2a0716;
-		--them: #3a2431;
-	}
+	color-scheme: light;
+	--rani: #e0115f;
+	--deep: #3a0018;
+	--blush: #ffe3ec;
+	--gold: #ffb03a;
+	--pad: clamp(1.1rem, 4.5vw, 4.5rem);
 }
 * {
 	box-sizing: border-box;
@@ -27,46 +13,108 @@
 [hidden] {
 	display: none !important;
 }
+html {
+	scroll-behavior: smooth;
+}
 body {
 	margin: 0;
-	background: var(--page);
-	color: var(--ink);
+	background: var(--rani);
+	color: var(--deep);
 	font:
-		1.08rem/1.5 "Anek Latin Variable",
+		450 1.15rem/1.5 "Anek Latin Variable",
 		"Anek Gujarati Variable",
 		"Anek Devanagari Variable",
 		sans-serif;
+	overflow-x: clip;
 }
-main {
-	max-width: 40rem;
-	margin: 0 auto;
-	padding: 2rem 1.1rem 3rem;
+h1,
+h2,
+p,
+ul,
+ol {
+	margin: 0;
+	padding: 0;
 }
-h1 {
-	font-size: clamp(2.1rem, 9vw, 3.4rem);
-	line-height: 1.02;
-	font-weight: 750;
-	letter-spacing: -0.02em;
-	margin: 0 0 0.6rem;
+h1,
+h2 {
+	font-weight: 800;
+	font-stretch: 125%;
+	letter-spacing: -0.045em;
+	line-height: 0.9;
 	text-wrap: balance;
 }
-h1 em {
-	font-style: normal;
-	color: var(--rani);
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
 }
-h2 {
-	font-size: 1.15rem;
-	margin: 0 0 0.4rem;
+:focus-visible,
+.languages input:focus-visible + span {
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
 }
-header p {
-	margin: 0 0 1.4rem;
-	color: var(--soft);
+#hair {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: max(100svh, 46rem);
+	z-index: -1;
+}
+.top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.1rem var(--pad);
+	color: #fff;
+}
+.brand {
+	font-weight: 800;
+	font-stretch: 125%;
+	font-size: 1.55rem;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+	text-decoration: none;
+}
+.top nav {
+	display: flex;
+	gap: clamp(1rem, 2.4vw, 2rem);
+	font-weight: 600;
+}
+.top nav a {
+	text-decoration: none;
+	padding: 0.5rem 0;
+}
+.top nav a:hover {
+	text-decoration: underline;
+}
+
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	gap: 2rem clamp(2rem, 6vw, 6rem);
+	min-height: calc(max(100svh, 46rem) - 5rem);
+	padding: 0.5rem var(--pad) 3rem;
+}
+.pitch {
+	display: flex;
+	flex-direction: column;
+	color: #fff;
+}
+h1 {
+	font-size: clamp(3.1rem, min(7.4vw, 12svh), 8rem);
+}
+.pitch p {
+	max-width: 34ch;
+	margin-top: auto;
+	padding-top: 1rem;
+	font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+	line-height: 1.35;
+	font-weight: 550;
 }
 .languages {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 0.5rem;
-	margin-bottom: 1rem;
+	margin-top: 1.1rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
 }
 .languages input {
 	position: absolute;
@@ -75,98 +123,115 @@ header p {
 .languages span {
 	display: grid;
 	place-items: center;
-	min-height: 3.4rem;
-	border: 2px solid var(--line);
-	border-radius: 0.9rem;
-	background: var(--card);
-	font-size: 1.25rem;
-	font-weight: 650;
+	min-height: 3.8rem;
+	padding: 0.3rem 1.6rem 0;
+	border-radius: 99px;
+	background: var(--blush);
+	color: var(--deep);
+	font-size: 1.5rem;
+	font-weight: 700;
 	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
 }
 .languages input:checked + span {
-	border-color: var(--rani);
-	color: var(--rani);
+	background: var(--deep);
+	color: #fff;
 }
-.languages input:focus-visible + span,
-button:focus-visible,
-input:focus-visible {
-	outline: 3px solid var(--rani);
-	outline-offset: 2px;
+.languages input:disabled + span {
+	cursor: default;
+	opacity: 0.75;
+}
+
+.phone {
+	align-self: center;
+	width: 100%;
+	max-width: 30rem;
+	justify-self: end;
 }
 .call {
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 1.2rem;
-	padding: 1rem;
+	background: var(--blush);
+	border-radius: 2.4rem;
+	padding: 1.5rem;
+	box-shadow: 0 2.5rem 4rem -1.5rem #3a0018a6;
 }
 #talk {
 	list-style: none;
-	margin: 0 0 1rem;
-	padding: 0;
-	min-height: 11rem;
-	max-height: 24rem;
+	height: min(24rem, 44svh);
+	min-height: 15rem;
+	margin-bottom: 1rem;
 	overflow-y: auto;
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: 0.55rem;
+	scrollbar-width: thin;
 }
 #talk li {
 	max-width: 88%;
-	padding: 0.55rem 0.85rem;
-	border-radius: 1rem;
-	background: var(--them);
+	padding: 0.7rem 1.05rem 0.55rem;
+	border-radius: 1.4rem;
+	background: #fff;
 	align-self: flex-start;
-	border-bottom-left-radius: 0.2rem;
+	border-bottom-left-radius: 0.3rem;
+	line-height: 1.35;
 	overflow-wrap: anywhere;
+	animation: arrive 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+	transform-origin: 0 100%;
 }
 #talk li.me {
 	align-self: flex-end;
-	background: var(--rani);
-	color: var(--on-rani);
-	border-radius: 1rem;
-	border-bottom-right-radius: 0.2rem;
+	background: var(--deep);
+	color: #fff;
+	border-radius: 1.4rem;
+	border-bottom-right-radius: 0.3rem;
+	transform-origin: 100% 100%;
+}
+@keyframes arrive {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
 }
 #talk li.hint {
 	background: none;
-	color: var(--soft);
-	padding: 0;
 	margin: auto;
+	animation: none;
 }
 #meter {
 	display: flex;
 	align-items: center;
 	gap: 0.7rem;
 	margin-bottom: 0.9rem;
-	color: var(--soft);
 }
 #state {
-	min-width: 6.5rem;
+	min-width: 5.5rem;
+	font-weight: 600;
 }
 #level {
 	flex: 1;
-	height: 0.45rem;
+	height: 0.6rem;
 	border-radius: 1rem;
 	background: linear-gradient(var(--rani), var(--rani)) no-repeat left / calc(var(--loud, 0) * 1%)
-		var(--line);
+		#fff;
 }
 form {
 	display: grid;
 	grid-template-columns: 1fr auto;
 	gap: 0.3rem 0.5rem;
-	margin-bottom: 0.9rem;
+	margin-bottom: 0.8rem;
 }
 form label {
 	grid-column: 1 / -1;
-	color: var(--soft);
-	font-size: 0.95rem;
+	font-weight: 600;
 }
 form input {
 	min-width: 0;
 	font: inherit;
-	padding: 0.55rem 0.75rem;
-	border: 2px solid var(--line);
-	border-radius: 0.7rem;
-	background: var(--page);
+	padding: 0.7rem 1.1rem 0.55rem;
+	border: 0;
+	border-radius: 99px;
+	background: #fff;
 	color: inherit;
 }
 .actions {
@@ -176,48 +241,148 @@ form input {
 }
 button {
 	font: inherit;
-	font-weight: 650;
-	min-height: 2.9rem;
-	padding: 0 1.1rem;
-	border-radius: 0.8rem;
-	border: 2px solid var(--line);
-	background: none;
-	color: inherit;
+	font-weight: 700;
+	min-height: 3.1rem;
+	padding: 0.2rem 1.25rem 0;
+	border-radius: 99px;
+	border: 0;
+	background: #fff;
+	color: var(--deep);
 	cursor: pointer;
+	transition: transform 0.14s ease-out;
+}
+button:active {
+	transform: scale(0.97);
 }
 button.main {
 	background: var(--rani);
-	border-color: var(--rani);
-	color: var(--on-rani);
+	color: #fff;
+	width: 100%;
+	min-height: 4rem;
+	font-size: 1.45rem;
+	font-stretch: 112%;
 }
 #note {
-	margin: 0.8rem 0 0;
-	color: var(--soft);
+	margin-top: 0.8rem;
 	min-height: 1.5em;
 }
-#slip {
-	margin-top: 1rem;
-	padding: 1rem;
-	border: 2px dashed var(--rani);
-	border-radius: 0.4rem;
+#note:empty {
+	display: none;
 }
-#slip p {
-	margin: 0;
+#slip {
+	margin: 0.8rem 0.6rem 0;
+	padding: 1.2rem 1.5rem 1rem;
+	border-radius: 1.4rem;
+	background: var(--gold);
+	animation: arrive 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#slip h2 {
+	font-size: 1.8rem;
+	margin-bottom: 0.3rem;
+}
+
+.promises {
+	background: var(--blush);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+	gap: 3.5rem clamp(2rem, 6vw, 6rem);
+	padding: clamp(4rem, 9vw, 8rem) var(--pad);
+}
+.promises h2 {
+	font-size: clamp(2.5rem, 5.4vw, 5.4rem);
+	color: var(--rani);
+}
+.promises p {
+	margin-top: 1.2rem;
+	max-width: 36ch;
+	font-size: 1.3rem;
+	line-height: 1.4;
+}
+.know {
+	background: var(--gold);
+	padding: clamp(4rem, 9vw, 8rem) var(--pad);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+.know h2 {
+	font-size: clamp(2.5rem, 5.4vw, 5.4rem);
+}
+.know ul {
+	list-style: none;
+	display: grid;
+	gap: 1.6rem;
+	max-width: 62ch;
+}
+.know b {
+	font-weight: 750;
 }
 footer {
-	margin-top: 2.2rem;
-	font-size: 0.98rem;
-	color: var(--soft);
+	background: var(--deep);
+	color: var(--blush);
+	padding: 3rem var(--pad) 2rem;
+	display: grid;
+	gap: 0.8rem;
 }
-footer h2 {
-	color: var(--ink);
+footer p {
+	max-width: 70ch;
 }
-footer ul {
-	padding-left: 1.1rem;
+.more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem 1.4rem;
+	margin-top: 1.4rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid #ffffff40;
 }
-footer li {
-	margin-bottom: 0.4rem;
+.more span {
+	font-weight: 700;
 }
-a {
-	color: var(--rani);
+@media (max-width: 58rem) {
+	.top nav a:not(:last-child) {
+		display: none;
+	}
+	.hero,
+	.know {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pitch p {
+		margin-top: clamp(10rem, 27svh, 15rem);
+	}
+	.languages {
+		flex-wrap: nowrap;
+		gap: 0.4rem;
+	}
+	.languages label {
+		flex: 1;
+	}
+	.languages span {
+		padding-inline: 0.4rem;
+		font-size: 1.2rem;
+		min-height: 3.3rem;
+	}
+	.phone {
+		justify-self: center;
+	}
+	.call {
+		padding: 1.1rem;
+		border-radius: 1.9rem;
+	}
+	#talk {
+		min-height: 11rem;
+		height: 15rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	#talk li,
+	#slip {
+		animation: none;
+	}
+	button,
+	.languages span {
+		transition: none;
+	}
 }
