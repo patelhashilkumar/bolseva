@@ -31,14 +31,7 @@ Both are tests in [`test/bookings.test.ts`](test/bookings.test.ts), and neither 
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Microphone] --> B[Speech found in the browser] --> C[Whisper writes it down]
-  T[Typing] --> D
-  C --> D[Rules pick out service, date, time, yes or no]
-  D --> E[Booking code: find, hold, read back, book]
-  E --> F[Ready-made voice clips]
-```
+<img src="docs/how.svg" alt="Speech is found in the browser and written down by Whisper. Rules pick out the details, the booking code reads them back and books, and ready-made clips answer.">
 
 - **Rules understand the words, not a model.** They cost nothing, answer at once and cannot make up a date. "Kal" means both yesterday and tomorrow, so it is always tomorrow here, and the full date is read back.
 - **The assistant only says ready-made clips.** There are 90 for each language, so it cannot say anything unplanned.
