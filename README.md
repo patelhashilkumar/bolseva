@@ -50,6 +50,16 @@ How the typed score came about, because the order matters:
 
 The bold line is the honest one. The others were scored on calls that the rules had been fixed for.
 
+**Why rules and not a small model?** On 30 single lines, two free models that fit on a laptop had to pick out the service, date and time:
+
+| Reader | Lines fully right, of 30 |
+| --- | --- |
+| Rules | 30 |
+| Qwen 2.5 3B | 2 |
+| Llama 3.2 3B | 1 |
+
+The models found the service, but could not do calendar sums ("Sunday" became Thursday) and made up times that nobody had said. The comparison is not fair to them in one way: the same author wrote the rules and the lines. Source: [`readers.json`](results/readers.json).
+
 ## What fails
 
 1. **Spoken Gujarati.** Whisper wrote "હા જી" (yes) as "હેંગ". No spoken Gujarati call ended right. Typed Gujarati works, and the page says so. A model made for Indian languages, such as Bhashini, is the next thing to try.
@@ -74,7 +84,7 @@ npm run results    # repeat the typed-call scores
 
 ## Changes from the plan
 
-- Rules decide what to do, in place of a language model. `eval/models.py` compares them with two small free models on single lines.
+- Rules decide what to do, in place of a language model. See the comparison above.
 - No name is asked for, so the demo keeps no personal details.
 - Bhashini needs an application by a person, so it is not connected.
 

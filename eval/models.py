@@ -27,7 +27,7 @@ Use none for anything the caller did not say."""
 
 
 def ask(model: str, line: str) -> dict:
-    body = {"model": model, "stream": False, "format": SCHEMA, "options": {"temperature": 0, "num_predict": 80},
+    body = {"model": model, "stream": False, "format": SCHEMA, "options": {"temperature": 0, "num_predict": 80, "num_ctx": 4096}, "keep_alive": 30,
             "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": line}]}
     request = Request("http://localhost:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urlopen(request, timeout=120) as answer:
