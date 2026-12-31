@@ -42,3 +42,17 @@ test("the sample call plays with captions when speech is used up", async ({ page
 		timeout: 30_000,
 	});
 });
+
+test("the call stays in reach when a phone is turned", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/");
+	await expect(page.locator(".hero.lit")).toBeVisible({ timeout: 15_000 });
+	await page.setViewportSize({ width: 844, height: 390 });
+	const isInside = () =>
+		page.evaluate(() => {
+			const hero = document.querySelector(".hero")?.getBoundingClientRect();
+			const button = document.querySelector("#speak")?.getBoundingClientRect();
+			return Boolean(hero && button && button.top > hero.top && button.bottom < hero.bottom);
+		});
+	await expect.poll(isInside).toBe(true);
+});

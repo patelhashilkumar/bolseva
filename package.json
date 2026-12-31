@@ -16,6 +16,7 @@
 		"@fontsource-variable/anek-devanagari": "5.3.0",
 		"@fontsource-variable/anek-gujarati": "5.3.0",
 		"@fontsource-variable/anek-latin": "5.3.0",
+		"@fontsource/limelight": "6.0.0",
 		"zod": "4.6.7"
 	},
 	"devDependencies": {

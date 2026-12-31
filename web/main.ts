@@ -1,10 +1,11 @@
+import "@fontsource/limelight";
 import "@fontsource-variable/anek-latin/wdth.css";
 import "@fontsource-variable/anek-gujarati/wdth.css";
 import "@fontsource-variable/anek-devanagari/wdth.css";
 import "./style.css";
-import { drawHair } from "./hair.ts";
 import { listen } from "./mic.ts";
 import { Player } from "./player.ts";
+import { openRoom } from "./room.ts";
 
 type Reply = {
 	callId?: string;
@@ -57,6 +58,7 @@ function addLine(who: "me" | "them", text: string) {
 
 function show(state: "idle" | "typing" | "talking" | "sample") {
 	const isIdle = state === "idle";
+	document.body.classList.toggle("calling", !isIdle);
 	$("speak").hidden = !isIdle;
 	$("sample").hidden = !isIdle;
 	$("write").hidden = !isIdle;
@@ -77,9 +79,6 @@ function end(message = "") {
 	isBusy = false;
 	note.textContent = message;
 	show("idle");
-	drawHair(document.querySelector<HTMLCanvasElement>("#hair"), () =>
-		Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
-	);
 }
 
 async function send(path: string, body: string | ArrayBuffer): Promise<Reply> {
@@ -224,6 +223,6 @@ $("type").addEventListener("submit", (event) => {
 	void turn("text", text);
 });
 show("idle");
-drawHair(document.querySelector<HTMLCanvasElement>("#hair"), () =>
+void openRoom($<HTMLCanvasElement>("room"), () =>
 	Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
-);
+).catch((error: unknown) => console.warn("No picture here", error)); // the call works without it

@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BolSeva: book a salon visit by talking</title>
 <meta name="description" content="Book a visit to a demo salon by talking or typing in Gujarati, Hindi or English.">
-<meta name="theme-color" content="#e0115f">
+<meta name="theme-color" content="#08251d">
 <meta property="og:title" content="BolSeva">
 <meta property="og:description" content="Book a visit to a demo salon by talking or typing in Gujarati, Hindi or English.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 6h24v16H15l-7 6v-6H4z' fill='%23e0115f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 6h24v16H15l-7 6v-6H4z' fill='%23a30f1d'/></svg>">
 </head>
 <body>
-<canvas id="hair" aria-hidden="true"></canvas>
-<header class="top">
-	<a class="brand" href="/">BolSeva</a>
-	<nav aria-label="Page"><a href="#promises">Promises</a><a href="#know">Good to know</a><a href="https://github.com/patelhashilkumar/bolseva">GitHub</a></nav>
-</header>
 <main>
 	<section class="hero">
-		<div class="pitch">
-			<h1>Book a salon visit by talking</h1>
-			<p>An AI assistant answers for a made-up salon. Speak or type in any of these, or mix them.</p>
-			<div class="languages" role="radiogroup" aria-label="Language">
-				<label><input type="radio" name="lang" value="gu" checked><span lang="gu">ગુજરાતી</span></label>
-				<label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
-				<label><input type="radio" name="lang" value="en"><span>English</span></label>
+		<canvas id="room" aria-hidden="true"></canvas>
+		<header class="top">
+			<a class="brand" href="/">BolSeva</a>
+			<nav aria-label="Page"><a href="#promises">Promises</a><a href="#know">Good to know</a><a href="https://github.com/patelhashilkumar/bolseva">GitHub</a></nav>
+		</header>
+		<div class="mirror">
+			<div class="pitch">
+				<h1>Book a salon visit by talking</h1>
+				<p>An AI assistant answers for a made-up salon. Speak or type in any of these, or mix them.</p>
+				<div class="languages" role="radiogroup" aria-label="Language">
+					<label><input type="radio" name="lang" value="gu" checked><span lang="gu">ગુજરાતી</span></label>
+					<label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
+					<label><input type="radio" name="lang" value="en"><span>English</span></label>
+				</div>
 			</div>
-		</div>
-		<div class="phone">
 			<section class="call" aria-label="Call">
 				<ol id="talk" aria-live="polite" aria-label="Captions"><li class="hint">Captions appear here.</li></ol>
 				<div id="meter" hidden><span id="state">Listening</span><i id="level"></i></div>
@@ -40,8 +40,8 @@
 				</div>
 				<p id="note" role="status"></p>
 			</section>
-			<section id="slip" hidden aria-label="Your booking"><h2>Booked</h2><p id="slip-text"></p></section>
 		</div>
+		<section id="slip" hidden aria-label="Your booking"><h2>Booked</h2><p id="slip-text"></p></section>
 	</section>
 	<section class="promises" id="promises">
 		<div><h2>One slot, one booking</h2><p>50 people asking for the same slot at the same moment give exactly 1 booking.</p></div>
