@@ -29,19 +29,29 @@ export function clock(time: string): string {
 export function fill(form: Form, { type, field, what, service, date, time }: Step): Form {
 	if (type === "ask") {
 		// The assistant asks for one thing at a time, so what comes before it has been understood.
-		if (field === "date") return { ...form, service: form.service || NOTED, day: "" };
+		if (field === "date")
+			return { ...form, service: form.service || NOTED, day: "", time: "", yes: "" };
 		if (field === "time")
-			return { ...form, service: form.service || NOTED, day: form.day || NOTED, time: "" };
+			return {
+				service: form.service || NOTED,
+				day: form.day || NOTED,
+				time: "",
+				yes: "",
+			};
 		return { ...EMPTY };
 	}
 	if (type === "offer_slots" && date)
-		return { ...form, service: form.service || NOTED, day: dayName(date), time: "" };
+		return { ...form, service: form.service || NOTED, day: dayName(date), time: "", yes: "" };
 	if (type === "confirm" && service && date && time)
 		return { service: capital(service), day: dayName(date), time: clock(time), yes: "" };
 	if (type === "tell" && (what === "booked" || what === "moved")) return { ...form, yes: "Booked" };
 	if (type === "tell" && what === "cancelled") return { ...EMPTY, yes: "Cancelled" };
 	return form;
 }
+
+/** Puts the name of the service where the steps only showed that one was understood. */
+export const nameService = (form: Form, service?: string | null): Form =>
+	service && form.service === NOTED ? { ...form, service: capital(service) } : form;
 
 /** What the sample call makes clear, by the number of lines that have been said. */
 export function sampleForm(lines: number): Form {

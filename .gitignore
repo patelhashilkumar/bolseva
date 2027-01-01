@@ -19,5 +19,3 @@ playwright-report/
 voice/models/
 voice/.venv/
 eval/audio/
-scripts/scene/out/
-scripts/scene/venv/

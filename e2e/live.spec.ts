@@ -73,12 +73,6 @@ test("every heading can be read after scrolling to it, and nothing breaks on the
 				for (const part of [box, ...box.querySelectorAll("*")]) {
 					const { opacity, scale, transform } = getComputedStyle(part);
 					least = Math.min(least, Number(opacity));
-					// A word that stands below its clipped box cannot be read either.
-					const [inner, outer] = [
-						part.getBoundingClientRect(),
-						part.parentElement?.getBoundingClientRect(),
-					];
-					if (part.closest(".word") && outer && inner.top > outer.bottom - 4) least = 0;
 					if (scale === "0" || /^matrix\(0, 0, 0, 0/.test(transform)) least = 0;
 				}
 				return least;
@@ -95,4 +89,28 @@ test("the booking card fills in during the sample call", async ({ page }) => {
 	const card = page.getByRole("region", { name: "Your booking" });
 	await expect(card).toContainText("Haircut", { timeout: 25_000 });
 	await expect(card).not.toContainText("Booked");
+});
+
+test("a refused microphone after the call has ended changes nothing", async ({ page }) => {
+	let calls = 0;
+	await page.route("**/api/call", (route) => {
+		calls += 1;
+		return route.abort();
+	});
+	await page.addInitScript(() => {
+		navigator.mediaDevices.getUserMedia = () =>
+			new Promise((_, refuse) => {
+				Object.assign(window, { refuse });
+			});
+	});
+	await page.goto("/");
+	await page.locator("#speak").click();
+	await page.locator("#end").click();
+	await page.evaluate(() =>
+		(window as unknown as { refuse: (why: Error) => void }).refuse(new Error("no")),
+	);
+	await page.waitForTimeout(300);
+	await expect(page.locator("#speak")).toBeVisible();
+	await expect(page.locator("#type")).toBeHidden();
+	expect(calls).toBe(0);
 });

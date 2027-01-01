@@ -11,7 +11,7 @@
 <a href="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml/badge.svg"></a>
 <img alt="languages: Gujarati, Hindi, English" src="https://img.shields.io/badge/languages-Gujarati%2C%20Hindi%2C%20English-c2185b">
 <img alt="speech: Whisper" src="https://img.shields.io/badge/speech-Whisper-c2185b">
-<img alt="tests: 108" src="https://img.shields.io/badge/tests-108-c2185b">
+<img alt="tests: 109" src="https://img.shields.io/badge/tests-109-c2185b">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#two-promises">Two promises</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>

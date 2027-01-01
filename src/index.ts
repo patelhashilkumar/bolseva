@@ -4,7 +4,7 @@ import { Bookings } from "./bookings.ts";
 import type { Action, CallState } from "./decide.ts";
 import { begin, decide } from "./decide.ts";
 import { MAX_SECONDS, NEURONS_PER_MINUTE, transcribe, wavSeconds } from "./hearing.ts";
-import type { Lang } from "./salon.ts";
+import type { Lang, Service } from "./salon.ts";
 import { addDays, dateProblem, today } from "./salon.ts";
 import { caption, speak } from "./say.ts";
 
@@ -21,6 +21,8 @@ export type Reply = {
 	say: Array<{ clips: Array<string>; text: string }>;
 	actions: Array<Action>;
 	booking: string | null;
+	/** What the caller wants, once it has been understood. */
+	service: Service | null;
 };
 export type Problem = { error: "no_call" | "too_many" | "limit"; message: string };
 
@@ -47,6 +49,7 @@ export class Salon extends DurableObject<Cloudflare.Env> {
 		return {
 			actions,
 			booking: state.booking ?? null,
+			service: state.service ?? null,
 			say: actions.map((action) => ({
 				clips: speak(action),
 				text: caption(speak(action), state.lang),

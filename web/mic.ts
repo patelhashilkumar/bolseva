@@ -27,9 +27,19 @@ export async function listen(audio: AudioContext, events: MicEvents): Promise<()
 		audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
 	});
 	const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
-	await audio.audioWorklet.addModule(url);
-	URL.revokeObjectURL(url);
-	const node = new AudioWorkletNode(audio, "frames", { numberOfOutputs: 0 });
+	const close = () => {
+		for (const track of stream.getTracks()) track.stop();
+	};
+	let node: AudioWorkletNode;
+	try {
+		await audio.audioWorklet.addModule(url);
+		node = new AudioWorkletNode(audio, "frames", { numberOfOutputs: 0 });
+	} catch (error) {
+		close(); // the microphone must not stay on when nothing listens to it
+		throw error;
+	} finally {
+		URL.revokeObjectURL(url);
+	}
 	const detector = new SpeechDetector();
 	let frames: Array<Float32Array> = [];
 	let isTalking = false;
@@ -58,6 +68,6 @@ export async function listen(audio: AudioContext, events: MicEvents): Promise<()
 	return () => {
 		node.port.onmessage = null;
 		source.disconnect();
-		for (const track of stream.getTracks()) track.stop();
+		close();
 	};
 }
