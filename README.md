@@ -1,17 +1,17 @@
 <div align="center">
 
-<a href="https://bolseva.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="A salon mirror with bulbs that light up with the voice of the assistant, and the call written on the glass"></a>
+<a href="https://bolseva.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="A ring that moves with the voice of the assistant, and a booking card that fills in during the call"></a>
 
 # BolSeva
 
 **A phone-style assistant that books a visit to a made-up salon, by talking or typing in Gujarati, Hindi or English.**
 
-<a href="https://bolseva.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-0d5a45?style=for-the-badge"></a>
+<a href="https://bolseva.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-c2185b?style=for-the-badge"></a>
 
 <a href="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml/badge.svg"></a>
-<img alt="languages: Gujarati, Hindi, English" src="https://img.shields.io/badge/languages-Gujarati%2C%20Hindi%2C%20English-0d5a45">
-<img alt="speech: Whisper" src="https://img.shields.io/badge/speech-Whisper-0d5a45">
-<img alt="tests: 107" src="https://img.shields.io/badge/tests-107-0d5a45">
+<img alt="languages: Gujarati, Hindi, English" src="https://img.shields.io/badge/languages-Gujarati%2C%20Hindi%2C%20English-c2185b">
+<img alt="speech: Whisper" src="https://img.shields.io/badge/speech-Whisper-c2185b">
+<img alt="tests: 108" src="https://img.shields.io/badge/tests-108-c2185b">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#two-promises">Two promises</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
@@ -116,7 +116,7 @@ npm run results    # repeat the typed-call scores
 
 ## Credits
 
-Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Limelight by Nicole Fally and Anek by Ek Type (OFL). The pictures on the page are made with [Blender](https://www.blender.org) by the script in [`scripts/scene/`](scripts/scene). Code: MIT. Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
+Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Playfair by Claus Eggers Sørensen, and Mukta and Mukta Vaani by Ek Type (OFL). Code: MIT. Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 

@@ -1,18 +1,23 @@
-import "@fontsource/limelight";
-import "@fontsource-variable/anek-latin/wdth.css";
-import "@fontsource-variable/anek-gujarati/wdth.css";
-import "@fontsource-variable/anek-devanagari/wdth.css";
+import "@fontsource-variable/playfair/opsz.css";
+import "@fontsource/mukta/400.css";
+import "@fontsource/mukta/500.css";
+import "@fontsource/mukta/600.css";
+import "@fontsource/mukta-vaani/400.css";
+import "@fontsource/mukta-vaani/500.css";
+import "@fontsource/mukta-vaani/600.css";
 import "./style.css";
+import type { Form, Step } from "./form.ts";
+import { EMPTY, fill, sampleForm } from "./form.ts";
 import { listen } from "./mic.ts";
 import { startMotion } from "./motion.ts";
 import { Player } from "./player.ts";
-import { openRoom } from "./room.ts";
+import { openRing } from "./ring.ts";
 
 type Reply = {
 	callId?: string;
 	heard?: string;
 	booking: string | null;
-	actions: Array<{ type: string }>;
+	actions: Array<Step>;
 	say: Array<{ clips: Array<string>; text: string }>;
 	message?: string;
 	error?: string;
@@ -31,11 +36,22 @@ let callId: string | undefined;
 let stopMic: (() => void) | undefined;
 let silence: ReturnType<typeof setTimeout> | undefined;
 let isBusy = false;
-let readBack = "";
 /** Changes whenever a call starts or ends, so late answers from an old call are dropped. */
 let session = 0;
 /** The visitor's own voice, from 0 to about 1. It fades by itself. */
 let voice = 0;
+
+let form: Form = EMPTY;
+function showForm(next: Form) {
+	form = next;
+	for (const [name, value] of Object.entries(next)) {
+		const box = $(`card-${name}`);
+		if (box.textContent === value) continue;
+		box.textContent = value;
+		box.parentElement?.classList.toggle("filled", value !== "");
+	}
+	$("card").classList.toggle("booked", next.yes === "Booked");
+}
 
 const language = () =>
 	document.querySelector<HTMLInputElement>("input[name=lang]:checked")?.value ?? "gu";
@@ -64,7 +80,9 @@ function show(state: "idle" | "typing" | "talking" | "sample") {
 	$("sample").hidden = !isIdle;
 	$("write").hidden = !isIdle;
 	$("end").hidden = isIdle;
-	$("meter").hidden = state !== "talking";
+	$("meter").hidden = isIdle;
+	$("state").textContent =
+		state === "talking" ? "Listening" : state === "sample" ? "Sample call" : "Your turn";
 	$("type").hidden = state !== "typing" && state !== "talking";
 	for (const input of document.querySelectorAll<HTMLInputElement>("input[name=lang]"))
 		input.disabled = !isIdle;
@@ -117,11 +135,8 @@ async function answer(reply: Reply) {
 		return;
 	}
 	for (const { text } of reply.say) addLine("them", text);
-	if (reply.actions.some((action) => action.type === "confirm"))
-		readBack = reply.say.at(-1)?.text ?? "";
-	$("slip").hidden = !reply.booking;
-	if (reply.booking)
-		$("slip-text").textContent = `${readBack.split(". ")[0]}. Booking number ${reply.booking}.`;
+	showForm(reply.actions.reduce(fill, form));
+	$("slip-text").textContent = reply.booking ? `Booking number ${reply.booking}` : "";
 	const urls = reply.say.flatMap(({ clips }) =>
 		clips.map((clip) => `/clips/${language()}/${clip}.mp3`),
 	);
@@ -146,7 +161,7 @@ async function turn(kind: "text" | "audio", body: string | ArrayBuffer) {
 	);
 	if (mine !== session) return;
 	isBusy = false;
-	$("state").textContent = "Listening";
+	$("state").textContent = stopMic ? "Listening" : "Your turn";
 	await answer(reply);
 }
 
@@ -154,7 +169,8 @@ async function begin(withMic: boolean) {
 	end();
 	const mine = session;
 	talk.replaceChildren();
-	$("slip").hidden = true;
+	showForm(EMPTY);
+	$("slip-text").textContent = "";
 	const speaker = sound();
 	show(withMic ? "talking" : "typing");
 	if (withMic && audio) {
@@ -163,7 +179,6 @@ async function begin(withMic: boolean) {
 				isPlaying: () => speaker.isPlaying,
 				onLevel: (level) => {
 					voice = Math.min(1, level * 6);
-					$("level").style.setProperty("--loud", String(Math.min(100, level * 600)));
 				},
 				onStart: () => {
 					clearTimeout(silence);
@@ -198,13 +213,18 @@ async function playSample() {
 	end();
 	const mine = session;
 	talk.replaceChildren();
+	showForm(EMPTY);
+	$("slip-text").textContent = "";
 	const speaker = sound();
 	show("sample");
 	note.textContent = "Sample call. Both voices are made by a computer.";
 	const samples = (await (await fetch("/sample.json")).json()) as Record<string, Array<SampleLine>>;
+	let said = 0;
 	for (const { who, text, urls } of samples[language()] ?? []) {
 		if (mine !== session) return;
 		addLine(who, text);
+		said += 1;
+		showForm(sampleForm(said));
 		await speaker.play(urls).catch(() => true);
 	}
 	if (mine === session) end("That was a sample call.");
@@ -225,6 +245,4 @@ $("type").addEventListener("submit", (event) => {
 });
 show("idle");
 startMotion();
-void openRoom($<HTMLCanvasElement>("room"), () =>
-	Math.max(player?.loudness ?? 0, stopMic ? voice : 0),
-).catch((error: unknown) => console.warn("No picture here", error)); // the call works without it
+openRing($<HTMLCanvasElement>("ring"), () => Math.max(player?.loudness ?? 0, stopMic ? voice : 0));

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("a typed call ends in a booking, on a small phone", async ({ page }) => {
 	await page.goto("/");
-	await page.getByText("English", { exact: true }).click();
+	await page.getByRole("radiogroup").getByText("English").click();
 	await page.getByRole("button", { name: "Type instead" }).click();
 	const line = page.getByLabel("Type to the assistant");
 	const captions = page.getByRole("list", { name: "Captions" });
@@ -46,7 +46,7 @@ test("the sample call plays with captions when speech is used up", async ({ page
 test("the call stays in reach when a phone is turned", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto("/");
-	await expect(page.locator(".hero.lit")).toBeVisible({ timeout: 15_000 });
+	await expect(page.locator("#speak")).toBeVisible({ timeout: 15_000 });
 	await page.setViewportSize({ width: 844, height: 390 });
 	const isInside = () =>
 		page.evaluate(() => {
@@ -88,14 +88,11 @@ test("every heading can be read after scrolling to it, and nothing breaks on the
 	expect(errors).toEqual([]);
 });
 
-test("the link to the promises lands on open curtains", async ({ page }) => {
-	await page.setViewportSize({ width: 1280, height: 800 });
+test("the booking card fills in during the sample call", async ({ page }) => {
 	await page.goto("/");
-	await page.getByRole("link", { name: "Promises" }).click();
-	const covered = () =>
-		page
-			.locator(".curtain")
-			.first()
-			.evaluate((curtain) => curtain.getBoundingClientRect().right);
-	await expect.poll(covered, { timeout: 8000 }).toBeLessThan(5);
+	await page.getByRole("radiogroup").getByText("English").click();
+	await page.getByRole("button", { name: "Hear a sample call" }).click();
+	const card = page.getByRole("region", { name: "Your booking" });
+	await expect(card).toContainText("Haircut", { timeout: 25_000 });
+	await expect(card).not.toContainText("Booked");
 });
