@@ -18,7 +18,6 @@ HUB = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 VOICES = {
     "en": "en/en_US/ljspeech/medium/en_US-ljspeech-medium",
     "hi": "hi/hi_IN/rasa_female/medium/hi_IN-rasa_female-medium",
-    "gu": "gu/gu_IN/google/medium/gu_IN-google-medium",
 }
 LOUDNESS = 0.08  # average level of the spoken parts
 OUT = Path("public/clips")

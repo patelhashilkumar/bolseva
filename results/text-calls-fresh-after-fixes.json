@@ -1,16 +1,11 @@
 {
 	"what": "Typed calls written by Claude, not real callers",
 	"all": {
-		"calls": 30,
-		"right": 28,
+		"calls": 20,
+		"right": 18,
 		"wrongBookings": 0
 	},
 	"byLanguage": {
-		"gu": {
-			"calls": 10,
-			"right": 10,
-			"wrongBookings": 0
-		},
 		"hi": {
 			"calls": 10,
 			"right": 10,

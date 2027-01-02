@@ -28,7 +28,6 @@ export function wavSeconds(audio: ArrayBuffer): number | null {
 const HINT: Record<Lang, string> = {
 	en: "Salon: haircut, colour, facial.",
 	hi: "सैलून: हेयरकट, कलर, फेशियल।",
-	gu: "સલૂન: હેરકટ, કલર, ફેશિયલ.",
 };
 
 export async function transcribe(

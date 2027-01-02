@@ -35,6 +35,11 @@ export function wav(seconds: number): ArrayBuffer {
 	return view.buffer as ArrayBuffer;
 }
 
+it("offers Hindi and English only", async () => {
+	const open = async (lang: string) => (await call("/api/call", JSON.stringify({ lang }))).status;
+	expect([await open("hi"), await open("en"), await open("gu")]).toEqual([200, 200, 400]);
+});
+
 it("holds a whole typed call", async () => {
 	const { callId, say } = await start();
 	expect(say[0]?.text).toContain("AI assistant");

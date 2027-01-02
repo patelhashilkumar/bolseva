@@ -1,4 +1,4 @@
-/** Plays 60 typed calls through the real conversation and booking code. node eval/text.ts */
+/** Plays typed calls through the real conversation and booking code. node eval/text.ts */
 import { readFileSync, writeFileSync } from "node:fs";
 import { begin, decide } from "../src/decide.ts";
 import type { Lang } from "../src/salon.ts";
@@ -48,10 +48,7 @@ const results = {
 	what: "Typed calls written by Claude, not real callers",
 	all: count(rows),
 	byLanguage: Object.fromEntries(
-		(["gu", "hi", "en"] as const).map((lang) => [
-			lang,
-			count(rows.filter((row) => row.lang === lang)),
-		]),
+		(["hi", "en"] as const).map((lang) => [lang, count(rows.filter((row) => row.lang === lang))]),
 	),
 	failed: rows.filter((row) => !row.isRight),
 };

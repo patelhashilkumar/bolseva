@@ -210,7 +210,7 @@ async function readBody(request: Request, limit: number): Promise<ArrayBuffer | 
 	return whole.buffer;
 }
 
-const StartBody = z.object({ lang: z.enum(["gu", "hi", "en"]) });
+const StartBody = z.object({ lang: z.enum(["hi", "en"]) });
 const TextBody = z.object({ text: z.string().max(300) });
 
 /** The checked JSON body, or null when it is not what was asked for. */
@@ -252,7 +252,7 @@ async function handle(request: Request, env: Cloudflare.Env): Promise<Response> 
 	}
 	if (!id) {
 		const start = parse(StartBody, body);
-		return start ? answer(await salon.start(start.lang)) : bad("Choose gu, hi or en.");
+		return start ? answer(await salon.start(start.lang)) : bad("Choose hi or en.");
 	}
 	if (kind === "text") {
 		const said = parse(TextBody, body);

@@ -12,7 +12,6 @@ from generate import OUT, level, save_mp3, speak, voice
 CALLERS = {
     "en": ("en/en_US/norman/medium/en_US-norman-medium", None),
     "hi": ("hi/hi_IN/rasa_male/medium/hi_IN-rasa_male-medium", None),
-    "gu": ("gu/gu_IN/google/medium/gu_IN-google-medium", 20),
 }
 RATE = 16_000
 

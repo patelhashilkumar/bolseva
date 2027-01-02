@@ -33,6 +33,6 @@ export const caption = (clips: Array<string>, lang: Lang): string =>
 	clips
 		.map((clip) => (phrases as Phrases)[lang][clip]?.text ?? "")
 		.join(" ")
-		.replaceAll(/, (?=Shall I|क्या मैं बुक|શું હું બુક)/g, ". ")
+		.replaceAll(/, (?=Shall I|क्या मैं बुक)/g, ". ")
 		.replace(/,$/, ".")
 		.replace(/^o/, "O");

@@ -19,3 +19,6 @@ playwright-report/
 voice/models/
 voice/.venv/
 eval/audio/
+
+# Fontshare fonts may be used but not passed on. scripts/fonts.ts fetches them.
+public/fonts/

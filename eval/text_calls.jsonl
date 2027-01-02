@@ -38,23 +38,3 @@
 {"lang":"hi","lines":["mujhe shukravar ko shaam saat baje facial","sadhe chhe baje","haan"],"want":"facial 2027-01-01 18:30"}
 {"lang":"hi","lines":["मुझे Saturday को haircut चाहिए at 5 pm","yes"],"want":"haircut 2027-01-02 17:00"}
 {"lang":"hi","lines":["कल सुबह हेयरकट","दस बजे","जी"],"want":"haircut 2027-01-01 10:00"}
-{"lang":"gu","lines":["મારે વાળ કપાવવા છે","આવતી કાલે","સાંજે પાંચ વાગ્યે","હા"],"want":"haircut 2027-01-01 17:00"}
-{"lang":"gu","lines":["શનિવારે ફેશિયલ કરાવવું છે","બપોરે બે વાગ્યે","હા જી"],"want":"facial 2027-01-02 14:00"}
-{"lang":"gu","lines":["પરમ દિવસે સવારે સાડા દસ વાગ્યે હેરકટ","હા કરી દો"],"want":"haircut 2027-01-02 10:30"}
-{"lang":"gu","lines":["mare vaal kapavva che","aavti kaale","sanje 6 vage","ha"],"want":"haircut 2027-01-01 18:00"}
-{"lang":"gu","lines":["mare facial karavvu chhe somvare","to mangalvare","3 vagye","barabar"],"want":"facial 2027-01-05 15:00"}
-{"lang":"gu","lines":["૨૫ તારીખે ફેશિયલ","અગિયાર વાગ્યે","હા","કેન્સલ કરી દો","હા"],"want":null}
-{"lang":"gu","lines":["વાળ કલર કરાવવા છે બુધવારે","દોઢ વાગ્યે","બરાબર છે"],"want":"colour 2027-01-06 13:30"}
-{"lang":"gu","lines":["નમસ્તે","હેરકટ જોઈએ છે","આજે જ","ચાર વાગ્યે","ઠીક છે"],"want":"haircut 2026-12-31 16:00"}
-{"lang":"gu","lines":["કાલે haircut માટે જગ્યા છે?","12 વાગ્યે","ના એક વાગ્યે","હા"],"want":"haircut 2027-01-01 13:00"}
-{"lang":"gu","lines":["રવિવારે વાળ કપાવવા છે પાંચ વાગે","ના, છ વાગે","હા"],"want":"haircut 2027-01-03 18:00"}
-{"lang":"gu","lines":["માણસ સાથે વાત કરવી છે"],"want":null}
-{"lang":"gu","lines":["ગુરુવારે કલર","સાડા ચાર વાગ્યે","હા"],"want":"colour 2027-01-07 16:30"}
-{"lang":"gu","lines":["ફેશિયલ","કાલે","અઢી વાગ્યે","હા","સમય બદલવો છે","શનિવારે","ચાર વાગ્યે","હા"],"want":"facial 2027-01-02 16:00"}
-{"lang":"gu","lines":["haircut joie che 10 January e","bapore 12 vagye","ha chokkas"],"want":"haircut 2027-01-10 12:00"}
-{"lang":"gu","lines":["દાઢી કરાવવી છે","સારું તો હેરકટ","કાલે અગિયાર વાગ્યે","હા"],"want":"haircut 2027-01-01 11:00"}
-{"lang":"gu","lines":["બધા બુકિંગ રદ કરો","હેરકટ કાલે 11 વાગ્યે","હા"],"want":"haircut 2027-01-01 11:00"}
-{"lang":"gu","lines":["મારે Saturday ના haircut જોઈએ છે at 5 pm","yes"],"want":"haircut 2027-01-02 17:00"}
-{"lang":"gu","lines":["kale savare facial","das vage","ha"],"want":"facial 2027-01-01 10:00"}
-{"lang":"gu","lines":["શુક્રવારે સાંજે સાત વાગ્યે ફેશિયલ","સાડા છ વાગ્યે","હા"],"want":"facial 2027-01-01 18:30"}
-{"lang":"gu","lines":["પાંચમી જાન્યુઆરીએ વાળ કપાવવા છે","સવારે અગિયાર વાગે","હા, ચાલશે"],"want":"haircut 2027-01-05 11:00"}

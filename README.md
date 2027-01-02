@@ -4,23 +4,23 @@
 
 # BolSeva
 
-**A phone-style assistant that books a visit to a made-up salon, by talking or typing in Gujarati, Hindi or English.**
+**A phone-style assistant that books a visit to a made-up salon, by talking or typing in Hindi or English.**
 
 <a href="https://bolseva.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-c2185b?style=for-the-badge"></a>
 
 <a href="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/bolseva/actions/workflows/ci-deploy.yml/badge.svg"></a>
-<img alt="languages: Gujarati, Hindi, English" src="https://img.shields.io/badge/languages-Gujarati%2C%20Hindi%2C%20English-c2185b">
+<img alt="languages: Hindi, English" src="https://img.shields.io/badge/languages-Hindi%2C%20English-c2185b">
 <img alt="speech: Whisper" src="https://img.shields.io/badge/speech-Whisper-c2185b">
-<img alt="tests: 109" src="https://img.shields.io/badge/tests-109-c2185b">
+<img alt="tests: 110" src="https://img.shields.io/badge/tests-110-c2185b">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#two-promises">Two promises</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
 
 </div>
 
-| **1 booking** | **25 of 30** | **0 of 4** |
+| **1 booking** | **17 of 20** | **1 of 4** |
 | :---: | :---: | :---: |
-| when 50 people ask for the same slot at the same moment | new typed calls ended right | spoken Gujarati calls ended right, the weak spot |
+| when 50 people ask for the same slot at the same moment | new typed calls ended right | spoken English calls ended right, the weak spot |
 
 ## Two promises
 
@@ -42,24 +42,24 @@ Both are tests in [`test/bookings.test.ts`](test/bookings.test.ts), and neither 
 
 **No real caller has been recorded yet.** These are typed calls that Claude wrote, and callers voiced by a computer.
 
-| | Gujarati | Hindi | English |
-| --- | --- | --- | --- |
-| Typed calls right, new set (10 each) | 8 | 9 | 8 |
-| Computer-voiced calls right (4 each) | 0 | 3 | 1 |
-| Computer-voiced words wrong | 80% | 24% | 19% |
-| Median wait for an answer after sending | 3.1 s | 1.2 s | 1.2 s |
-| Real callers: words wrong, calls right | | | |
+| | Hindi | English |
+| --- | --- | --- |
+| Typed calls right, new set (10 each) | 9 | 8 |
+| Computer-voiced calls right (4 each) | 3 | 1 |
+| Computer-voiced words wrong | 24% | 19% |
+| Median wait for an answer after sending | 1.2 s | 1.2 s |
+| Real callers: words wrong, calls right | | |
 
-The browser waits for 0.7 s of quiet before sending, so add that to the wait. Sources: [`text-calls-fresh.json`](results/text-calls-fresh.json), [`hearing-computer-voices.json`](results/hearing-computer-voices.json).
+The browser waits for 0.7 s of quiet before sending, so add that to the wait. Sources: [`text-calls-fresh.json`](results/text-calls-fresh.json), [`hearing-computer-voices.json`](results/hearing-computer-voices.json). Both files, and the first run below, also hold Gujarati, which was tested at the time and has since been removed.
 
 How the typed score came about, because the order matters:
 
 | Step | Right | Wrong bookings |
 | --- | --- | --- |
-| First 60 calls, before any fixes | 48 of 60 | 2 |
-| Same 60, after fixing what they showed | 59 of 60 | 1 |
-| **30 new calls, scored once** | **25 of 30** | **1** |
-| Same 30, after fixing what they showed | 28 of 30 | 0 |
+| First 40 calls, before any fixes | 30 of 40 | 1 |
+| Same 40, after fixing what they showed | 39 of 40 | 1 |
+| **20 new calls, scored once** | **17 of 20** | **0** |
+| Same 20, after fixing what they showed | 18 of 20 | 0 |
 
 The bold line is the honest one. The others were scored on calls that the rules had been fixed for.
 
@@ -75,13 +75,13 @@ The models found the service, but could not do calendar sums ("Sunday" became Th
 
 ## What fails
 
-1. **Spoken Gujarati.** Whisper wrote "હા જી" (yes) as "હેંગ". No spoken Gujarati call ended right. Typed Gujarati works, and the page says so. A model made for Indian languages, such as Bhashini, is the next thing to try.
+1. **Spoken English.** Three of the four computer-voiced English calls ended wrong, with about one word in five misheard. Typing is safer, and the page says so. Gujarati was offered until January 2027 and removed, because no spoken Gujarati call ended right.
 2. **A hint made it hear things.** I gave Whisper a hint with common days and times. A caller who said only "tomorrow" was written down as "tomorrow, five o'clock". The hint now names only the services.
-3. **"Not Sunday, Tuesday"** in Gujarati was booked for Sunday in the first run of the new calls. That is fixed, but "in two days" and "sounds good" are still not understood.
+3. **"In two days" and "sounds good"** are not understood yet.
 
-An independent review also found that "don't book it" and "બરાબર નથી" counted as a yes, because the word after the refusal was heard. Refusals and questions are now never a yes, and each of those sentences is a test.
+An independent review also found that "don't book it" and "barabar nathi" (that is not right) counted as a yes, because the word after the refusal was heard. Refusals and questions are now never a yes, and each of those sentences is a test.
 
-No native speaker has checked the Gujarati and Hindi clips yet.
+No native speaker has checked the Hindi clips yet.
 
 ## Run it
 
@@ -116,7 +116,7 @@ npm run results    # repeat the typed-call scores
 
 ## Credits
 
-Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); Gujarati from [OpenSLR 78](https://openslr.org/78/) by Google (CC BY-SA 4.0, so the Gujarati clips are shared under the same licence); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Playfair by Claus Eggers Sørensen, and Mukta and Mukta Vaani by Ek Type (OFL). Code: MIT. Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
+Voices made with [Piper](https://github.com/OHF-Voice/piper1-gpl): Hindi from [Rasa](https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat (CC BY 4.0); English from LJ Speech (public domain) and, for the sample caller, LibriVox. Speech to text: Whisper large v3 turbo on Cloudflare Workers AI. Fonts: Melodrama and Supreme by Indian Type Foundry, from [Fontshare](https://www.fontshare.com) (free, but not to be passed on, so `npm run fonts` fetches them), and Mukta by Ek Type (OFL). Code: MIT. Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 

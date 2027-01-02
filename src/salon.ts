@@ -10,7 +10,7 @@ export const TIMES = Array.from({ length: 18 }, (_, i) => {
 }); // 10:00 to 18:30
 
 export type Service = (typeof SERVICES)[number];
-export type Lang = "gu" | "hi" | "en";
+export type Lang = "hi" | "en";
 
 const INDIA_MS = 330 * 60_000;
 const DAY_MS = 86_400_000;

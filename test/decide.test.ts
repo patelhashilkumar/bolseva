@@ -150,7 +150,7 @@ it("has a clip in all three languages for everything it can say", () => {
 			path.split("/").slice(-2).join("/"),
 		),
 	);
-	for (const lang of ["en", "hi", "gu"] as const) {
+	for (const lang of ["en", "hi"] as const) {
 		expect([...used].filter((clip) => !(clip in phrases[lang]))).toEqual([]);
 		expect([...used].filter((clip) => !made.has(`${lang}/${clip}.mp3`))).toEqual([]);
 	}

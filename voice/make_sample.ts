@@ -7,7 +7,7 @@ import { caption, speak } from "../src/say.ts";
 
 const calls = JSON.parse(readFileSync("eval/spoken_calls.json", "utf8")) as Record<Lang, Array<Array<string>>>;
 const sample = Object.fromEntries(
-	(["gu", "hi", "en"] as const).map((lang) => {
+	(["hi", "en"] as const).map((lang) => {
 		const { bookings } = openStore();
 		const state = begin("sample", lang);
 		const them = (actions: typeof state.last) =>

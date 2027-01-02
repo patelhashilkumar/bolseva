@@ -1,17 +1,14 @@
-import "@fontsource-variable/playfair/opsz.css";
 import "@fontsource/mukta/400.css";
 import "@fontsource/mukta/500.css";
 import "@fontsource/mukta/600.css";
-import "@fontsource/mukta-vaani/400.css";
-import "@fontsource/mukta-vaani/500.css";
-import "@fontsource/mukta-vaani/600.css";
 import "./style.css";
 import type { Form, Step } from "./form.ts";
 import { EMPTY, fill, nameService, sampleForm } from "./form.ts";
 import { listen } from "./mic.ts";
-import { startMotion } from "./motion.ts";
+import { startMotion, toTop } from "./motion.ts";
+import { startNav } from "./nav.ts";
 import { Player } from "./player.ts";
-import { openRing } from "./ring.ts";
+import { openSilk } from "./silk.ts";
 
 type Reply = {
 	callId?: string;
@@ -44,19 +41,25 @@ let session = 0;
 let voice = 0;
 
 let form: Form = EMPTY;
-function showForm(next: Form) {
-	form = next;
+/** Writes the details into a booking card or ticket. */
+function write(card: "card" | "ticket", next: Form) {
 	for (const [name, value] of Object.entries(next)) {
-		const box = $(`card-${name}`);
+		const box = $(`${card}-${name}`);
 		if (box.textContent === value) continue;
 		box.textContent = value;
 		box.parentElement?.classList.toggle("filled", value !== "");
 	}
+}
+function showForm(next: Form) {
+	form = next;
+	write("card", next);
+	// An empty card says nothing, so it appears with the first detail.
+	$("card").hidden = Object.values(next).every((value) => value === "");
 	$("card").classList.toggle("booked", next.yes === "Booked");
 }
 
 const language = () =>
-	document.querySelector<HTMLInputElement>("input[name=lang]:checked")?.value ?? "gu";
+	document.querySelector<HTMLInputElement>("input[name=lang]:checked")?.value ?? "en";
 
 function sound(): Player {
 	audio ??= new AudioContext();
@@ -66,7 +69,6 @@ function sound(): Player {
 }
 
 function addLine(who: "me" | "them", text: string) {
-	talk.querySelector(".hint")?.remove();
 	const item = document.createElement("li");
 	item.className = who;
 	item.lang = language();
@@ -102,6 +104,8 @@ function end(message = "") {
 	callId = undefined;
 	sendButton.disabled = true; // until a call is open, a message has nowhere to go
 	isBusy = false;
+	// Only a real booking stays on screen after the call.
+	if (!$("slip-text").textContent) showForm(EMPTY);
 	note.textContent = message;
 	show("idle");
 }
@@ -197,8 +201,8 @@ async function begin(withMic: boolean) {
 				return;
 			}
 			stopMic = stop;
-			if (language() === "gu")
-				note.textContent = "Gujarati speech is often misheard. Typing works better.";
+			if (language() === "en")
+				note.textContent = "English speech is often misheard. You can also type.";
 		} catch {
 			if (mine !== session) return;
 			note.textContent = "The microphone is not available, so please type.";
@@ -219,6 +223,47 @@ async function begin(withMic: boolean) {
 	await answer(reply);
 }
 
+const loadSamples = () =>
+	fetch("/sample.json")
+		.then((file) => file.json() as Promise<Record<string, Array<SampleLine>>>)
+		.catch(() => undefined);
+
+/** The example further down: lines can be heard one by one, and the ticket follows the line being read. */
+function startExample() {
+	const lines = [...document.querySelectorAll<HTMLButtonElement>("[data-line]")];
+	const ticket = document.querySelector(".ticket");
+	let playing: HTMLButtonElement | undefined;
+	const mark = (next?: HTMLButtonElement) => {
+		playing?.classList.remove("playing");
+		playing = next;
+		playing?.classList.add("playing");
+	};
+	const hear = async (button: HTMLButtonElement, i: number) => {
+		const isSame = playing === button;
+		end();
+		mark();
+		if (isSame) return; // pressed again to stop it
+		mark(button);
+		const speaker = sound();
+		const urls = (await loadSamples())?.en?.[i]?.urls ?? [];
+		if (playing !== button) return;
+		await speaker.play(urls).catch(() => true);
+		if (playing === button) mark();
+	};
+	for (const [i, button] of lines.entries()) {
+		button.addEventListener("click", () => void hear(button, i));
+	}
+	const follow = () => {
+		const line = innerHeight * 0.62;
+		const said = lines.filter((button) => button.getBoundingClientRect().top < line).length;
+		const next = sampleForm(said);
+		write("ticket", next);
+		ticket?.classList.toggle("booked", next.yes !== "");
+	};
+	addEventListener("scroll", follow, { passive: true });
+	follow();
+}
+
 async function playSample() {
 	end();
 	const mine = session;
@@ -228,9 +273,7 @@ async function playSample() {
 	const speaker = sound();
 	show("sample");
 	note.textContent = "A sample call from 31 December 2026. Both voices are made by a computer.";
-	const samples = await fetch("/sample.json")
-		.then((file) => file.json() as Promise<Record<string, Array<SampleLine>>>)
-		.catch(() => undefined);
+	const samples = await loadSamples();
 	if (mine !== session) return;
 	if (!samples) {
 		end("The sample call could not be loaded. Please try again.");
@@ -260,6 +303,13 @@ $("type").addEventListener("submit", (event) => {
 	player?.stop();
 	void turn("text", text);
 });
+for (const id of ["talk-now", "foot-talk"])
+	$(id).addEventListener("click", () => {
+		toTop();
+		void begin(true);
+	});
 show("idle");
+startNav();
+startExample();
 startMotion();
-openRing($<HTMLCanvasElement>("ring"), () => Math.max(player?.loudness ?? 0, stopMic ? voice : 0));
+openSilk($<HTMLCanvasElement>("silk"), () => Math.max(player?.loudness ?? 0, stopMic ? voice : 0));
