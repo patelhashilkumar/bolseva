@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://bolseva.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="A ring that moves with the voice of the assistant, and a booking card that fills in during the call"></a>
+<a href="https://bolseva.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="Strands of hair that ripple with the voice of the assistant, and a booking card that fills in during the call"></a>
 
 # BolSeva
 

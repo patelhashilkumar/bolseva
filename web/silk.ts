@@ -18,9 +18,11 @@ void main() {
 	float wide = size.x / size.y;
 	float x = p.x * mix(1.0, wide, 0.55);
 	// The lock of hair falls from the top right and sweeps to the left.
-	float y = p.y + 0.34 * sin(x * 1.55 - 0.9 + time * 0.10) + 0.10 * sin(x * 3.3 + time * 0.17 + p.y * 2.0);
+	// It sways and comes back, so the light never wanders behind the words.
+	float sway = sin(time * 0.22);
+	float y = p.y + 0.34 * sin(x * 1.55 - 0.5 + sway * 0.22) + 0.10 * sin(x * 3.3 + 0.7 + sin(time * 0.31) * 0.5 + p.y * 2.0);
 	y += loud * 0.030 * sin(x * 21.0 - time * 11.0) * sin(x * 4.0 + 1.0);
-	float bend = y * 6.4 + 0.9 * sin(x * 1.2 + y * 2.6 - time * 0.08);
+	float bend = y * 6.4 + 0.9 * sin(x * 1.2 + y * 2.6 - 0.3 - sway * 0.25);
 	float fold = 0.5 + 0.5 * sin(bend);
 	float fine = grain(y * 210.0 + sin(x * 2.0) * 3.0) * 0.6 + grain(y * 520.0) * 0.4;
 	float shine = pow(fold, 5.0) * (0.55 + 0.75 * fine);

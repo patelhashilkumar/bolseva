@@ -333,6 +333,9 @@ footer :focus-visible {
 	background: linear-gradient(60deg, #28051a 30%, #7a0b38 70%, #e4405a);
 	color: #fff;
 }
+.calling #silk {
+	filter: brightness(0.92);
+}
 #silk {
 	position: absolute;
 	inset: 0;
